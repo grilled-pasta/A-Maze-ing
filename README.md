@@ -15,14 +15,16 @@ rvolovoy._
 - [ ] LICENSE.md
 - [ ] Testing :)
 - [ ] Base data structures
-- [ ] Maze generation/validation
-- [ ] Two maze generation algos
-- [ ] Maze rendering
-- [ ] Maze rendering animation
-- [ ] UI rendering and integration
-- [ ] Configuration loading/saving/validation
-- [ ] Output saving
 
 ## Alla
 
+- [ ] Maze rendering
+- [ ] Maze rendering animation
+- [ ] UI rendering and integration
+
 ## Roman
+
+- [ ] Maze generation/validation
+- [ ] Two maze generation algos
+- [ ] Configuration loading/saving/validation
+- [ ] Output saving
