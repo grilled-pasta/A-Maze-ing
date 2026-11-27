@@ -1,3 +1,5 @@
+from enum import Enum
+
 from config import Config
 
 
@@ -16,9 +18,6 @@ class MazeCell:
         self.west = west
 
 
-from enum import Enum
-
-
 class Direction(Enum):
     NORTH = 0
     EAST = 1
@@ -28,13 +27,15 @@ class Direction(Enum):
 
 class Maze:
     def __init__(self, config: Config):
-        self.width = config.width
-        self.height = config.height
-        self.entry = config.entry
-        self.exit = config.exit
-        self.perfect = config.perfect
+        self.config = config
         self.grid = [[MazeCell()] * config.width] * config.height
         self.solution: list[Direction] = []
+
+    def width(self) -> int:
+        return self.config.width
+
+    def height(self) -> int:
+        return self.config.height
 
     def test(self):
         self.grid[3][4].north = True
