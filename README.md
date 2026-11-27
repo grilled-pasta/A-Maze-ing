@@ -7,6 +7,13 @@ rvolovoy._
 
 # Resources
 
+Create env with:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
 # TODO
 
 - [ ] Makefile
