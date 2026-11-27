@@ -1,11 +1,9 @@
 from abc import ABC, abstractmethod
-import random
 
 from typing_extensions import override
 
 from config import Config
-from maze import Cell, Direction, Maze
-from vector import Vector2
+from maze import Direction, Maze
 
 
 class MazeGenerator(ABC):
