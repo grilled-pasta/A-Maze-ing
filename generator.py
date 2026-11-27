@@ -1,17 +1,32 @@
+from abc import ABC, abstractmethod
+
+from typing_extensions import override
+
 from config import Config
-from maze import Maze
+from maze import Maze, MazeCell
 
 
-class MazeGenerator:
-    def __init__(self, config: Config) -> None:
-        self.config = config
+class MazeGenerator(ABC):
+    @abstractmethod
+    def generate_maze(self, config: Config) -> Maze:
+        pass
 
-    def generate_maze(self) -> Maze:
-        maze = Maze(self.config)
 
-        # create a path
-        cell = maze.cell(0, 0)
-        print(f"cell is {cell}")
-        print(f"next cell is {maze.cell(30, 0)}")
+class BadMazeGenerator(MazeGenerator):
+    @override
+    def generate_maze(self, config: Config) -> Maze:
+        grid = [
+            [MazeCell(True, True, True, True)] * config.width
+        ] * config.height
+        maze = Maze(config, grid=grid)
+
+        # TODO: add 42 if it fits
+
+        # TODO: generate a maze
+        # break the path out
+
+        # breakout strategy
+
+        # TODO: solve it
 
         return maze

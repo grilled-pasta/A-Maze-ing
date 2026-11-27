@@ -1,6 +1,5 @@
 from config import Config
-from generator import MazeGenerator
-from maze import Maze
+from generator import BadMazeGenerator
 
 
 def main():
@@ -12,16 +11,15 @@ def main():
         output_file="todo",
         perfect=False,
     )
-    maze = Maze(config)
+    generator = BadMazeGenerator()
 
+    maze = generator.generate_maze(config)
     print("Created maze")
-    print("height", maze.height(), "width", maze.width())
-
-    gen = MazeGenerator(config)
-
-    maze = gen.generate_maze()
-    print("Created maze")
-    print("height", maze.height(), "width", maze.width())
+    for x in range(maze.width()):
+        for y in range(maze.height()):
+            cell = maze.cell(x, y)
+            print(f"{cell}", end="")
+        print()
 
 
 if __name__ == "__main__":
