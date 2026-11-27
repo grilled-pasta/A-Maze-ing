@@ -1,10 +1,16 @@
-from ast import With
 from collections.abc import Iterator
 from enum import Enum
 
 from typing_extensions import override
 
 from config import Coordinate
+
+
+class Direction(Enum):
+    NORTH = 1
+    EAST = 2
+    SOUTH = 4
+    WEST = 8
 
 
 class Cell:
@@ -21,6 +27,17 @@ class Cell:
         self.south = south
         self.west = west
         self.is_letter = is_letter
+
+    def set_direction(self, dir: Direction, value: bool):
+        match dir:
+            case Direction.NORTH:
+                self.north = value
+            case Direction.EAST:
+                self.east = value
+            case Direction.SOUTH:
+                self.south = value
+            case Direction.WEST:
+                self.west = value
 
     @override
     def __str__(self) -> str:
@@ -40,13 +57,6 @@ class Cell:
         while len(out) < 4:
             out.append(" ")
         return "".join(out)
-
-
-class Direction(Enum):
-    NORTH = 0
-    EAST = 1
-    SOUTH = 2
-    WEST = 3
 
 
 CellIterable = tuple[int, int, Cell]
@@ -89,6 +99,10 @@ class Maze:
         for y in range(self.height):
             for x in range(self.width):
                 yield x, y, self.grid[y][x]
+
+    def cell(self, x: int, y: int) -> Cell:
+        """Returns reference to a cell at a given position"""
+        return self.grid[y][x]
 
     def test(self):
         self.grid[3][4].north = True

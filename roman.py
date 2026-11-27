@@ -41,8 +41,8 @@ def main():
             print()
 
     config = Config(
-        width=30,
-        height=20,
+        width=6,
+        height=10,
         entry=(2, 3),
         exit=(5, 6),
         output_file="todo",
