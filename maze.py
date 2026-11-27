@@ -1,11 +1,13 @@
+from ast import With
+from collections.abc import Iterator
 from enum import Enum
 
 from typing_extensions import override
 
-from config import Config
+from config import Coordinate
 
 
-class MazeCell:
+class Cell:
     def __init__(
         self,
         north: bool = False,
@@ -47,39 +49,30 @@ class Direction(Enum):
     WEST = 3
 
 
+CellIterable = tuple[int, int, Cell]
+
+
 class Maze:
     def __init__(
         self,
-        config: Config,
-        grid: list[list[MazeCell]] | None = None,
+        grid: list[list[Cell]],
+        entry: Coordinate,
+        exit: Coordinate,
         solution: list[Direction] | None = None,
     ):
         """Creates a maze with the config and optional grid and solution"""
-        self.config = config
-        self.grid = (
-            [[MazeCell()] * config.width] * config.height
-            if grid == None
-            else grid
-        )
+        self.grid = grid
+        self.height = len(grid)
+        self.width = len(grid[0]) if len(grid) > 0 else 0
+        self.entry = entry
+        self.exit = exit
         self.solution = [] if solution == None else solution
 
-    def width(self) -> int:
-        return self.config.width
-
-    def height(self) -> int:
-        return self.config.height
-
-    def cell(self, x: int, y: int) -> MazeCell:
-        """Returns a cell at a given position"""
-        if x < 0 or x > self.config.width - 1:
-            raise ValueError(
-                "invalid x coord", "x", x, "width", self.config.width
-            )
-        if y < 0 or y > self.config.height - 1:
-            raise ValueError(
-                "invalid y coord", "y", y, "height", self.config.height
-            )
-        return self.grid[y][x]
+    def __iter__(self) -> Iterator[CellIterable]:
+        """iterates over the cells from left-to-right, then top-to-bottom"""
+        for y in range(self.height):
+            for x in range(self.width):
+                yield x, y, self.grid[y][x]
 
     def test(self):
         self.grid[3][4].north = True

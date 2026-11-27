@@ -7,6 +7,8 @@ rvolovoy._
 
 # Resources
 
+## venv
+
 Create env with:
 
 ```sh
@@ -19,6 +21,26 @@ After installing new dependency run:
 
 ```sh
 pip freeze > requirements.txt
+```
+
+## Coordinates
+
+`y` is `height`, `x` is `width`.
+
+Iterate over the maze like so:
+
+```py
+for y in range(maze.height):
+    for x in range(maze.width):
+        cell = maze.grid[y][x]
+
+```
+
+Or use an iterator:
+
+```py
+for x, y, cell in maze:
+    pass
 ```
 
 # TODO

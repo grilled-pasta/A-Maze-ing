@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 from typing_extensions import override
 
 from config import Config
-from maze import Maze, MazeCell
+from maze import Cell, Maze
 
 
 class MazeGenerator(ABC):
@@ -15,10 +15,9 @@ class MazeGenerator(ABC):
 class BadMazeGenerator(MazeGenerator):
     @override
     def generate_maze(self, config: Config) -> Maze:
-        grid = [
-            [MazeCell(True, True, True, True)] * config.width
-        ] * config.height
-        maze = Maze(config, grid=grid)
+        grid = [[Cell(True, True, True, True)] * config.width] * config.height
+
+        maze = Maze(grid=grid, entry=config.entry, exit=config.exit)
 
         # TODO: add 42 if it fits
 

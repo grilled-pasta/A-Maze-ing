@@ -1,8 +1,45 @@
 from config import Config
 from generator import BadMazeGenerator
+from maze import Cell, Maze
 
 
 def main():
+    print("Empty maze")
+    empty = Maze(
+        grid=[
+            [
+                Cell(north=True, west=True),
+                Cell(north=True),
+                Cell(north=True),
+                Cell(north=True, east=True),
+            ],
+            [
+                Cell(west=True),
+                Cell(),
+                Cell(),
+                Cell(east=True),
+            ],
+            [
+                Cell(west=True),
+                Cell(),
+                Cell(),
+                Cell(east=True),
+            ],
+            [
+                Cell(south=True, west=True),
+                Cell(south=True),
+                Cell(south=True),
+                Cell(south=True, east=True),
+            ],
+        ],
+        entry=(0, 1),
+        exit=(2, 3),
+    )
+    for x, y, cell in empty:
+        print(cell, end="")
+        if x == empty.width - 1:
+            print()
+
     config = Config(
         width=30,
         height=20,
@@ -13,13 +50,12 @@ def main():
     )
     generator = BadMazeGenerator()
 
+    print("Generated maze")
     maze = generator.generate_maze(config)
-    print("Created maze")
-    for x in range(maze.width()):
-        for y in range(maze.height()):
-            cell = maze.cell(x, y)
-            print(f"{cell}", end="")
-        print()
+    for x, y, cell in maze:
+        print(cell, end="")
+        if x == maze.width - 1:
+            print()
 
 
 if __name__ == "__main__":
