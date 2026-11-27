@@ -28,6 +28,11 @@ class Direction(Enum):
 
 class Maze:
     def __init__(self, config: Config):
+        self.width = config.width
+        self.height = config.height
+        self.entry = config.entry
+        self.exit = config.exit
+        self.perfect = config.perfect
         self.grid = [[MazeCell()] * config.width] * config.height
         self.solution: list[Direction] = []
 
