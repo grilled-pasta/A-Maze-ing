@@ -104,6 +104,12 @@ class Maze:
         """Returns reference to a cell at a given position"""
         return self.grid[y][x]
 
+    def debug_print(self) -> None:
+        for x, _, cell in self:
+            print(cell, end="")
+            if x == self.width - 1:
+                print()
+
     def test(self):
         self.grid[3][4].north = True
         self.solution.append(Direction.NORTH)

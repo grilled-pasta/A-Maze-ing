@@ -4,8 +4,8 @@ from maze import Cell, Maze
 
 
 def main():
-    print("Empty maze")
-    empty = Maze(
+    print("Simple")
+    simple = Maze(
         grid=[
             [
                 Cell(north=True, west=True),
@@ -35,10 +35,7 @@ def main():
         entry=(0, 1),
         exit=(2, 3),
     )
-    for x, y, cell in empty:
-        print(cell, end="")
-        if x == empty.width - 1:
-            print()
+    simple.debug_print()
 
     config = Config(
         width=6,
@@ -52,10 +49,7 @@ def main():
 
     print("Origin Shift generator")
     maze = generator.generate_maze(config)
-    for x, y, cell in maze:
-        print(cell, end="")
-        if x == maze.width - 1:
-            print()
+    maze.debug_print()
 
 
 if __name__ == "__main__":
