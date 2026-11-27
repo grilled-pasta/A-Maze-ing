@@ -15,7 +15,10 @@ class MazeGenerator(ABC):
 class BadMazeGenerator(MazeGenerator):
     @override
     def generate_maze(self, config: Config) -> Maze:
-        grid = [[Cell(True, True, True, True)] * config.width] * config.height
+        grid = [
+            [Cell(True, True, True, True) for _ in range(config.width)]
+            for _ in range(config.height)
+        ]
 
         maze = Maze(grid=grid, entry=config.entry, exit=config.exit)
 
