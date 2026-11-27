@@ -68,6 +68,22 @@ class Maze:
         self.exit = exit
         self.solution = [] if solution == None else solution
 
+    @classmethod
+    def empty_from_size(
+        cls,
+        width: int,
+        height: int,
+        entry: Coordinate,
+        exit: Coordinate,
+        solution: list[Direction] | None = None,
+    ) -> "Maze":
+        return cls(
+            grid=[[Cell() for _ in range(width)] for _ in range(height)],
+            entry=entry,
+            exit=exit,
+            solution=solution,
+        )
+
     def __iter__(self) -> Iterator[CellIterable]:
         """iterates over the cells from left-to-right, then top-to-bottom"""
         for y in range(self.height):

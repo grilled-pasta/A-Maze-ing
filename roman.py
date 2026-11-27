@@ -1,5 +1,5 @@
 from config import Config
-from generator import BadMazeGenerator
+from generator import BadMazeGenerator, OriginShiftMazeGenerator
 from maze import Cell, Maze
 
 
@@ -48,9 +48,9 @@ def main():
         output_file="todo",
         perfect=False,
     )
-    generator = BadMazeGenerator()
+    generator = OriginShiftMazeGenerator()
 
-    print("Generated maze")
+    print("Origin Shift generator")
     maze = generator.generate_maze(config)
     for x, y, cell in maze:
         print(cell, end="")
