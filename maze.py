@@ -1,5 +1,7 @@
 from enum import Enum
 
+from typing_extensions import override
+
 from config import Config
 
 
@@ -16,6 +18,26 @@ class MazeCell:
         self.east = east
         self.south = south
         self.west = west
+        self.is_letter = is_letter
+
+    @override
+    def __str__(self) -> str:
+        if self.is_letter:
+            return "L"
+        out: list[str] = []
+        if self.north:
+            out.append("N")
+        if self.east:
+            out.append("E")
+        if self.south:
+            out.append("S")
+        if self.west:
+            out.append("W")
+        if len(out) == 0:
+            out.append("-")
+        while len(out) < 4:
+            out.append(" ")
+        return "".join(out)
 
 
 class Direction(Enum):
@@ -37,6 +59,18 @@ class Maze:
 
     def height(self) -> int:
         return self.config.height
+
+    def cell(self, x: int, y: int) -> MazeCell:
+        """Returns a cell at a given position"""
+        if x < 0 or x > self.config.width - 1:
+            raise ValueError(
+                "invalid x coord", "x", x, "width", self.config.width
+            )
+        if y < 0 or y > self.config.height - 1:
+            raise ValueError(
+                "invalid y coord", "y", y, "height", self.config.height
+            )
+        return self.grid[y][x]
 
     def test(self):
         self.grid[3][4].north = True
