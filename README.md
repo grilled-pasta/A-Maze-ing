@@ -43,6 +43,12 @@ for x, y, cell in maze:
     pass
 ```
 
+# algos
+
+- [Fun generator](https://www.asciiart.eu/ascii-maze-generator)
+- Origin Shift: simple and makes perfect maze.
+  [Youtube](https://www.youtube.com/watch?v=zbXKcDVV4G0)
+
 # TODO
 
 - [ ] Makefile
