@@ -1,9 +1,11 @@
 from abc import ABC, abstractmethod
+import random
 
 from typing_extensions import override
 
 from config import Config
 from maze import Cell, Direction, Maze
+from vector import Vector2
 
 
 class MazeGenerator(ABC):
@@ -41,23 +43,54 @@ class BadMazeGenerator(MazeGenerator):
 
 
 class OriginShiftMazeGenerator(MazeGenerator):
+    def __init__(self, iteration_scale: int = 10):
+        self.iteration_scale = iteration_scale
+
     @override
     def generate_maze(self, config: Config) -> Maze:
 
-        dirs = [[Direction.EAST] * (config.width + 1)] * (config.height + 1)
+        size: tuple[int, int] = (config.height, config.width)
+        origin: tuple[int, int] = (config.height, config.width)
+        nodes = [
+            [Direction.EAST for _ in range(size[1] + 1)]
+            for _ in range(size[0] + 1)
+        ]
 
-        for y in range(config.height + 1):
-            dirs[y][config.width] = Direction.SOUTH
+        for y in range(size[0] + 1):
+            nodes[y][size[1]] = Direction.SOUTH
 
-        # origin = (maze.width - 1, maze.height - 1)
-        # direction = Direction.WEST
-        # for _ in range(config.width * config.height * 10):
-        #     # Move origin to the needed direction, modifying the walls
-        #
-        #
-        #     # Pick a random direction (possible)
+        iterations = config.width * config.height * self.iteration_scale
+        direction: Direction = Direction.WEST
+        for i in range(iterations):
+            # move to the last direction
+            # print("y", origin[0], "x", origin[1], "setting to", direction)
+            nodes[origin[0]][origin[1]] = direction
+            vector = direction.vector_tuple()
+            origin = (origin[0] + vector[0], origin[1] + vector[1])
+            # pick a valid random direction
+            while True:
+                direction = Direction.random()
+                dest = (
+                    origin[0] + direction.vector_tuple()[0],
+                    origin[1] + direction.vector_tuple()[1],
+                )
+                # print(
+                #     "testing direction",
+                #     direction,
+                #     "i",
+                #     i,
+                # )
+                if (
+                    dest[0] >= 0
+                    and dest[1] >= 0
+                    and dest[0] < size[0]
+                    and dest[1] < size[1]
+                ):
+                    break
 
-        # convert them back
+        # Move origin to the needed direction, modifying the walls
+
+        # Pick a random direction (possible)
 
         maze = Maze.empty_from_size(
             width=config.width,
@@ -93,7 +126,7 @@ class OriginShiftMazeGenerator(MazeGenerator):
 
         for y in range(config.height + 1):
             for x in range(config.width + 1):
-                dir = dirs[y][x]
+                dir = nodes[y][x]
                 set_values(x, y, dir)
 
         # TODO: add 42 if it fits

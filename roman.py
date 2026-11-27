@@ -45,7 +45,7 @@ def main():
         output_file="todo",
         perfect=False,
     )
-    generator = OriginShiftMazeGenerator()
+    generator = OriginShiftMazeGenerator(10)
 
     print("Origin Shift generator")
     maze = generator.generate_maze(config)

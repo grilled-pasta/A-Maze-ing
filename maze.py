@@ -1,3 +1,5 @@
+from os import DirEntry
+import random
 from collections.abc import Iterator
 from enum import Enum
 
@@ -11,6 +13,32 @@ class Direction(Enum):
     EAST = 2
     SOUTH = 4
     WEST = 8
+
+    def vector_tuple(self) -> tuple[int, int]:
+        """
+        returns (y, x) vector of the current direction
+        (row, column) vector!!!
+        x goes left to right
+        y goes top to bottom
+        """
+        if self == Direction.NORTH:
+            return (-1, 0)
+        elif self == Direction.EAST:
+            return (0, 1)
+        elif self == Direction.SOUTH:
+            return (1, 0)
+        return (0, -1)
+
+    @classmethod
+    def random(cls) -> "Direction":
+        r = random.randint(0, 3)
+        if r == 0:
+            return Direction.NORTH
+        elif r == 1:
+            return Direction.EAST
+        elif r == 2:
+            return Direction.SOUTH
+        return Direction.WEST
 
 
 class Cell:
