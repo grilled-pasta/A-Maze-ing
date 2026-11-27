@@ -27,6 +27,7 @@ class Direction(Enum):
 
 class Maze:
     def __init__(self, config: Config):
+        """Creates an empty maze with the given config"""
         self.config = config
         self.grid = [[MazeCell()] * config.width] * config.height
         self.solution: list[Direction] = []
