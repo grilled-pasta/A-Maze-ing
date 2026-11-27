@@ -12,6 +12,13 @@ Create env with:
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+After installing new dependency run:
+
+```sh
+pip freeze > requirements.txt
 ```
 
 # TODO
