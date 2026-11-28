@@ -1,5 +1,3 @@
-from enum import Enum
-
 from maze import Maze
 
 
@@ -8,22 +6,6 @@ def debug_print_maze(maze: Maze):
         print(cell, end=" ")
         if x == maze.width - 1:
             print()
-
-
-# https://en.wikipedia.org/wiki/Box-drawing_characters
-class Wall(Enum):
-    BOTTOM_RIGHT = "┘"
-    TOP_RIGHT = "┐"
-    TOP_LEFT = "┌"
-    BOTTOM_LEFT = "└"
-    VERTICAL_LEFT = "┤"
-    HORIZONTAL_TOP = "┴"
-    HORIZONTAL_BOTTOM = "┬"
-    VERTICAL_RIGHT = "├"
-    HORIZONTAL = "─"
-    VERTICAL = "│"
-    CROSS = "┼"
-    NO_WALL = " "
 
 
 def print_wall(present: bool):
