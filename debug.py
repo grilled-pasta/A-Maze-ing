@@ -12,17 +12,17 @@ def debug_print_maze(maze: Maze):
 
 # https://en.wikipedia.org/wiki/Box-drawing_characters
 class Wall(Enum):
+    BOTTOM_RIGHT = "┘"
+    TOP_RIGHT = "┐"
+    TOP_LEFT = "┌"
+    BOTTOM_LEFT = "└"
+    VERTICAL_LEFT = "┤"
+    HORIZONTAL_TOP = "┴"
+    HORIZONTAL_BOTTOM = "┬"
+    VERTICAL_RIGHT = "├"
     HORIZONTAL = "─"
     VERTICAL = "│"
-    TOP_LEFT = "┌"
-    TOP_RIGHT = "┐"
-    BOTTOM_LEFT = "└"
-    BOTTOM_RIGHT = "┘"
-    # VERTICAL_RIGHT = "├"
-    # VERTICAL_LEFT = "┤"
-    # HORIZONTAL_BOTTOM = "┬"
-    # HORIZONTAL_TOP = "┴"
-    # CROSS = "┼"
+    CROSS = "┼"
     NO_WALL = " "
 
 
