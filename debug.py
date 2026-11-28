@@ -5,7 +5,7 @@ from maze import Maze
 
 def debug_print_maze(maze: Maze):
     for x, _, cell in maze:
-        print(cell, end="")
+        print(cell, end=" ")
         if x == maze.width - 1:
             print()
 
@@ -37,21 +37,29 @@ def debug_pretty_print_maze(maze: Maze):
             # top-left
             if cell.north and cell.west:
                 print_wall(Wall.TOP_LEFT)
+                print_wall(Wall.HORIZONTAL)
             elif cell.west:
                 print_wall(Wall.VERTICAL)
+                print_wall(Wall.NO_WALL)
             elif cell.north:
                 print_wall(Wall.HORIZONTAL)
+                print_wall(Wall.HORIZONTAL)
             else:
+                print_wall(Wall.NO_WALL)
                 print_wall(Wall.NO_WALL)
 
             # top-right
             if cell.north and cell.east:
+                print_wall(Wall.HORIZONTAL)
                 print_wall(Wall.TOP_RIGHT)
             elif cell.east:
+                print_wall(Wall.NO_WALL)
                 print_wall(Wall.VERTICAL)
             elif cell.north:
                 print_wall(Wall.HORIZONTAL)
+                print_wall(Wall.HORIZONTAL)
             else:
+                print_wall(Wall.NO_WALL)
                 print_wall(Wall.NO_WALL)
         print()
         for x in range(maze.width):
@@ -59,20 +67,28 @@ def debug_pretty_print_maze(maze: Maze):
             # bottom-left
             if cell.south and cell.west:
                 print_wall(Wall.BOTTOM_LEFT)
+                print_wall(Wall.HORIZONTAL)
             elif cell.west:
                 print_wall(Wall.VERTICAL)
+                print_wall(Wall.NO_WALL)
             elif cell.south:
                 print_wall(Wall.HORIZONTAL)
+                print_wall(Wall.HORIZONTAL)
             else:
+                print_wall(Wall.NO_WALL)
                 print_wall(Wall.NO_WALL)
 
             # bottom-right
             if cell.south and cell.east:
+                print_wall(Wall.HORIZONTAL)
                 print_wall(Wall.BOTTOM_RIGHT)
             elif cell.east:
+                print_wall(Wall.NO_WALL)
                 print_wall(Wall.VERTICAL)
             elif cell.south:
                 print_wall(Wall.HORIZONTAL)
+                print_wall(Wall.HORIZONTAL)
             else:
+                print_wall(Wall.NO_WALL)
                 print_wall(Wall.NO_WALL)
         print()

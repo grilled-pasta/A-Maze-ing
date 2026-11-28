@@ -70,20 +70,16 @@ class Cell:
     @override
     def __str__(self) -> str:
         if self.is_letter:
-            return "L"
-        out: list[str] = []
+            return "LLLL"
+        out: list[str] = ["-", "-", "-", "-"]
         if self.north:
-            out.append("N")
+            out[0] = "N"
         if self.east:
-            out.append("E")
+            out[1] = "E"
         if self.south:
-            out.append("S")
+            out[2] = "S"
         if self.west:
-            out.append("W")
-        if len(out) == 0:
-            out.append("-")
-        while len(out) < 4:
-            out.append(" ")
+            out[3] = "W"
         return "".join(out)
 
 
@@ -131,12 +127,6 @@ class Maze:
     def cell(self, x: int, y: int) -> Cell:
         """Returns reference to a cell at a given position"""
         return self.grid[y][x]
-
-    def debug_print(self) -> None:
-        for x, _, cell in self:
-            print(cell, end="")
-            if x == self.width - 1:
-                print()
 
     def test(self):
         self.grid[3][4].north = True

@@ -1,5 +1,5 @@
 from config import Config
-from debug import debug_pretty_print_maze
+from debug import debug_pretty_print_maze, debug_print_maze
 from generator import BadMazeGenerator, OriginShiftMazeGenerator
 from maze import Cell, Maze
 
@@ -36,7 +36,7 @@ def main():
         entry=(0, 1),
         exit=(2, 3),
     )
-    simple.debug_print()
+    debug_print_maze(simple)
     debug_pretty_print_maze(simple)
 
     config = Config(
@@ -51,8 +51,8 @@ def main():
 
     print("Origin Shift generator")
     maze = generator.generate_maze(config)
-    maze.debug_print()
 
+    debug_print_maze(maze)
     debug_pretty_print_maze(maze)
 
 
