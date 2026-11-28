@@ -26,69 +26,30 @@ class Wall(Enum):
     NO_WALL = " "
 
 
-def print_wall(wall: Wall):
-    print(wall.value, end="")
+def print_wall(present: bool):
+    print("x" if present else " ", end="")
 
 
 def debug_pretty_print_maze(maze: Maze):
     for y in range(maze.height):
         for x in range(maze.width):
             cell = maze.grid[y][x]
-            # top-left
-            if cell.north and cell.west:
-                print_wall(Wall.TOP_LEFT)
-                print_wall(Wall.HORIZONTAL)
-            elif cell.west:
-                print_wall(Wall.VERTICAL)
-                print_wall(Wall.NO_WALL)
-            elif cell.north:
-                print_wall(Wall.HORIZONTAL)
-                print_wall(Wall.HORIZONTAL)
-            else:
-                print_wall(Wall.NO_WALL)
-                print_wall(Wall.NO_WALL)
-
-            # top-right
-            if cell.north and cell.east:
-                print_wall(Wall.HORIZONTAL)
-                print_wall(Wall.TOP_RIGHT)
-            elif cell.east:
-                print_wall(Wall.NO_WALL)
-                print_wall(Wall.VERTICAL)
-            elif cell.north:
-                print_wall(Wall.HORIZONTAL)
-                print_wall(Wall.HORIZONTAL)
-            else:
-                print_wall(Wall.NO_WALL)
-                print_wall(Wall.NO_WALL)
+            # top row
+            print_wall(cell.west or cell.north)
+            print_wall(cell.north)
+            print_wall(cell.east or cell.north)
         print()
         for x in range(maze.width):
             cell = maze.grid[y][x]
-            # bottom-left
-            if cell.south and cell.west:
-                print_wall(Wall.BOTTOM_LEFT)
-                print_wall(Wall.HORIZONTAL)
-            elif cell.west:
-                print_wall(Wall.VERTICAL)
-                print_wall(Wall.NO_WALL)
-            elif cell.south:
-                print_wall(Wall.HORIZONTAL)
-                print_wall(Wall.HORIZONTAL)
-            else:
-                print_wall(Wall.NO_WALL)
-                print_wall(Wall.NO_WALL)
-
-            # bottom-right
-            if cell.south and cell.east:
-                print_wall(Wall.HORIZONTAL)
-                print_wall(Wall.BOTTOM_RIGHT)
-            elif cell.east:
-                print_wall(Wall.NO_WALL)
-                print_wall(Wall.VERTICAL)
-            elif cell.south:
-                print_wall(Wall.HORIZONTAL)
-                print_wall(Wall.HORIZONTAL)
-            else:
-                print_wall(Wall.NO_WALL)
-                print_wall(Wall.NO_WALL)
+            # top row
+            print_wall(cell.west)
+            print_wall(False)
+            print_wall(cell.east)
+        print()
+        for x in range(maze.width):
+            cell = maze.grid[y][x]
+            # top row
+            print_wall(cell.west or cell.south)
+            print_wall(cell.south)
+            print_wall(cell.east or cell.south)
         print()
