@@ -40,12 +40,12 @@ class Cell:
         self.south = True
         self.west = True
 
-    def is_42_letter(self) -> bool:
+    def is_letter(self) -> bool:
         return self.north and self.east and self.south and self.west
 
     @override
     def __str__(self) -> str:
-        if self.is_42_letter():
+        if self.is_letter():
             return "LLLL"
         out: list[str] = ["-", "-", "-", "-"]
         if self.north:
