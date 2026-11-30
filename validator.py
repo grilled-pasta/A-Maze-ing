@@ -1,4 +1,6 @@
-from maze import Direction, Maze
+from direction import Direction
+from maze import Maze
+from vector2 import Vector2
 
 
 class ValidationException(Exception):
@@ -29,21 +31,18 @@ class MazeValidator:
         """Entry and exit exist and are different, inside the maze bounds."""
         if maze.entry == maze.entry:
             raise ValidationException("same entry and exit")
-        if (
-            maze.entry[0] < 0
-            or maze.entry[0] > maze.width
-            or maze.entry[1] < 0
-            or maze.entry[1] > maze.height
-        ):
-            raise ValidationException("invalid entry position")
 
-        if (
-            maze.exit[0] < 0
-            or maze.exit[0] > maze.width
-            or maze.exit[1] < 0
-            or maze.exit[1] > maze.height
-        ):
-            raise ValidationException("invalid exit position")
+        def check_bounds(vec: Vector2, name: str) -> None:
+            if (
+                vec.x < 0
+                or vec.x > maze.grid.get_width()
+                or vec.y < 0
+                or vec.y > maze.grid.get_height()
+            ):
+                raise ValidationException(f"invalid {name} position")
+
+        check_bounds(maze.entry, "entry")
+        check_bounds(maze.exit, "exit")
 
     @staticmethod
     def full_connectivity(maze: Maze) -> None:
@@ -51,19 +50,20 @@ class MazeValidator:
         (except the ’42’ pattern, see below)."""
 
         visited = [
-            [False for _ in range(maze.width)] for _ in range(maze.height)
+            [False for _ in range(maze.grid.get_width())]
+            for _ in range(maze.grid.get_height())
         ]
 
         # mark the 42 as visited
-        for x, y, cell in maze:
-            if cell.is_letter:
-                visited[y][x] = True
+        for pos, cell in maze.grid:
+            if cell.is_letter():
+                visited[pos.y][pos.x] = True
 
         # TODO: crawl everything...
 
         # check it
-        for y in range(maze.height):
-            for x in range(maze.width):
+        for y in range(maze.grid.get_height()):
+            for x in range(maze.grid.get_width()):
                 if visited[y][x] == False:
                     raise ValidationException("not fully connected")
 
@@ -71,55 +71,63 @@ class MazeValidator:
     def external_borders(maze: Maze) -> None:
         """There must be walls at the external borders."""
 
-        # check north and south
-        for x in range(maze.width):
-            if maze.cell(x, 0).north == False:
+        # check north
+        for _, cell in maze.grid.row(0):
+            if cell.north == False:
                 raise ValidationException("missing north border")
-            if maze.cell(x, maze.height - 1).south == False:
+        # check south
+        for _, cell in maze.grid.row(-1):
+            if cell.south == False:
                 raise ValidationException("missing south border")
-
-        # check west and east
-        for y in range(maze.height):
-            if maze.cell(0, y).west == False:
-                raise ValidationException("missing west border")
-            if maze.cell(maze.width - 1, y).east == False:
-                raise ValidationException("missing east border")
+        # check west
+        for _, cell in maze.grid.column(0):
+            if cell.west == False:
+                raise ValidationException("missing south border")
+        # check east
+        for _, cell in maze.grid.column(-1):
+            if cell.east == False:
+                raise ValidationException("missing south border")
 
     @staticmethod
     def coherency(maze: Maze) -> None:
         """each neighbouring cell must have the same wall if any."""
-        for x, y, cell in maze:
+        grid = maze.grid
+        for pos, cell in grid:
             if (
                 cell.north
-                and (n := maze.neighbor(x, y, Direction.NORTH)) is not None
+                and (n := grid.neighbor(pos, Direction.NORTH.as_vector()))
+                is not None
                 and not n.south
             ):
                 raise ValidationException(
-                    f"invalid north to south border: {x}, {y}"
+                    f"invalid north to south border: {pos}"
                 )
             if (
                 cell.east
-                and (n := maze.neighbor(x, y, Direction.EAST)) is not None
+                and (n := grid.neighbor(pos, Direction.EAST.as_vector()))
+                is not None
                 and not n.west
             ):
                 raise ValidationException(
-                    f"invalid east to west border: {x}, {y}"
+                    f"invalid east to west border: {pos}"
                 )
             if (
                 cell.south
-                and (n := maze.neighbor(x, y, Direction.SOUTH)) is not None
+                and (n := grid.neighbor(pos, Direction.SOUTH.as_vector()))
+                is not None
                 and not n.north
             ):
                 raise ValidationException(
-                    f"invalid south to north border: {x}, {y}"
+                    f"invalid south to north border: {pos}"
                 )
             if (
                 cell.west
-                and (n := maze.neighbor(x, y, Direction.WEST)) is not None
+                and (n := grid.neighbor(pos, Direction.WEST.as_vector()))
+                is not None
                 and not n.east
             ):
                 raise ValidationException(
-                    f"invalid west to east border: {x}, {y}"
+                    f"invalid west to east border: {pos}"
                 )
 
     @staticmethod
