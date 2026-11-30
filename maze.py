@@ -49,13 +49,11 @@ class Cell:
         east: bool = False,
         south: bool = False,
         west: bool = False,
-        is_letter: bool = False,
     ):
         self.north = north
         self.east = east
         self.south = south
         self.west = west
-        self.is_letter = is_letter
 
     def set_direction(self, dir: Direction, value: bool):
         match dir:
@@ -68,9 +66,12 @@ class Cell:
             case Direction.WEST:
                 self.west = value
 
+    def is_42_letter(self) -> bool:
+        return self.north and self.east and self.south and self.west
+
     @override
     def __str__(self) -> str:
-        if self.is_letter:
+        if self.is_42_letter():
             return "LLLL"
         out: list[str] = ["-", "-", "-", "-"]
         if self.north:
