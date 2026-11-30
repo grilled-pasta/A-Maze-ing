@@ -1,8 +1,8 @@
-from os import DirEntry
 import random
 from collections.abc import Iterator
 from enum import Enum
 from io import StringIO
+
 from typing_extensions import override
 
 from config import Coordinate
@@ -43,19 +43,22 @@ class Direction(Enum):
 
 
 class Cell:
+    """Represent a single cell with 4 possible wall directions.
+    When all 4 walls are true, this cell is considered a 42 letter"""
+
     def __init__(
         self,
         north: bool = False,
         east: bool = False,
         south: bool = False,
         west: bool = False,
-    ):
+    ) -> None:
         self.north = north
         self.east = east
         self.south = south
         self.west = west
 
-    def set_direction(self, dir: Direction, value: bool):
+    def set_direction(self, dir: Direction, value: bool) -> None:
         match dir:
             case Direction.NORTH:
                 self.north = value
@@ -65,6 +68,12 @@ class Cell:
                 self.south = value
             case Direction.WEST:
                 self.west = value
+
+    def set_to_42_letter(self) -> None:
+        self.north = True
+        self.east = True
+        self.south = True
+        self.west = True
 
     def is_42_letter(self) -> bool:
         return self.north and self.east and self.south and self.west
@@ -95,7 +104,7 @@ class Maze:
         entry: Coordinate,
         exit: Coordinate,
         solution: list[Direction] | None = None,
-    ):
+    ) -> None:
         """Creates a maze with the config and optional grid and solution"""
         self.grid = grid
         self.height = len(grid)
@@ -197,6 +206,6 @@ class Maze:
 
         return buffer.getvalue()
 
-    def test(self):
+    def test(self) -> None:
         self.grid[3][4].north = True
         self.solution.append(Direction.NORTH)
