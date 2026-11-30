@@ -73,8 +73,8 @@ def main() -> None:
                 ],
                 [
                     Cell(west=True),
-                    Cell(),
-                    Cell(),
+                    Cell.letter(),
+                    Cell.letter(),
                     Cell(east=True, west=True),
                 ],
                 [
