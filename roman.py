@@ -1,48 +1,48 @@
+from cell import Cell
 from config import Config
-from debug import debug_print_maze
-from generator import (
-    OriginShiftMazeGenerator,
-    BorderedMazeGenerator,
-)
-from maze import Cell, Maze
+from generator import BorderedMazeGenerator
+from grid import Grid
+from maze import Maze
+from vector2 import Vector2
 
 
-def main():
+def main() -> None:
     print("Square")
     square = Maze(
-        grid=[
+        grid=Grid(
             [
-                Cell(north=True, west=True),
-                Cell(north=True),
-                Cell(north=True),
-                Cell(north=True, east=True),
-            ],
-            [
-                Cell(west=True),
-                Cell(),
-                Cell(),
-                Cell(east=True),
-            ],
-            [
-                Cell(west=True),
-                Cell(),
-                Cell(),
-                Cell(east=True),
-            ],
-            [
-                Cell(south=True, west=True),
-                Cell(south=True),
-                Cell(south=True),
-                Cell(south=True, east=True),
-            ],
-        ],
-        entry=(0, 1),
-        exit=(2, 3),
+                [
+                    Cell(north=True, west=True),
+                    Cell(north=True),
+                    Cell(north=True),
+                    Cell(north=True, east=True),
+                ],
+                [
+                    Cell(west=True),
+                    Cell(),
+                    Cell(),
+                    Cell(east=True),
+                ],
+                [
+                    Cell(west=True),
+                    Cell(),
+                    Cell(),
+                    Cell(east=True),
+                ],
+                [
+                    Cell(south=True, west=True),
+                    Cell(south=True),
+                    Cell(south=True),
+                    Cell(south=True, east=True),
+                ],
+            ]
+        ),
+        entry=Vector2(0, 1),
+        exit=Vector2(2, 3),
     )
-    print(square)
-    debug_print_maze(square)
+    print(square.grid)
 
-    rect = BorderedMazeGenerator().generate_maze(
+    bordered_grid = BorderedMazeGenerator().generate_grid(
         Config(
             width=5,
             height=3,
@@ -53,55 +53,42 @@ def main():
         )
     )
     print("Rectangle")
-    print(rect)
+    print(bordered_grid)
 
     print("Squigly")
     squigly = Maze(
-        grid=[
+        grid=Grid(
             [
-                Cell(north=True, west=True),
-                Cell(north=True, west=True),
-                Cell(north=True, south=True),
-                Cell(north=True, east=True),
-            ],
-            [
-                Cell(west=True),
-                Cell(west=True, south=True, east=True),
-                Cell(),
-                Cell(east=True, west=True),
-            ],
-            [
-                Cell(west=True),
-                Cell(),
-                Cell(),
-                Cell(east=True, west=True),
-            ],
-            [
-                Cell(south=True, west=True),
-                Cell(south=True, north=True),
-                Cell(south=True, north=True),
-                Cell(south=True, east=True),
-            ],
-        ],
+                [
+                    Cell(north=True, west=True),
+                    Cell(north=True, west=True),
+                    Cell(north=True, south=True),
+                    Cell(north=True, east=True),
+                ],
+                [
+                    Cell(west=True),
+                    Cell(west=True, south=True, east=True),
+                    Cell(),
+                    Cell(east=True, west=True),
+                ],
+                [
+                    Cell(west=True),
+                    Cell(),
+                    Cell(),
+                    Cell(east=True, west=True),
+                ],
+                [
+                    Cell(south=True, west=True),
+                    Cell(south=True, north=True),
+                    Cell(south=True, north=True),
+                    Cell(south=True, east=True),
+                ],
+            ]
+        ),
         entry=(0, 1),
         exit=(2, 3),
     )
-    print(squigly)
-
-    config = Config(
-        width=6,
-        height=10,
-        entry=(2, 3),
-        exit=(5, 6),
-        output_file="todo",
-        perfect=False,
-    )
-    generator = OriginShiftMazeGenerator(10)
-
-    print("Origin Shift generator")
-    maze = generator.generate_maze(config)
-
-    print(maze)
+    print(squigly.grid)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,107 @@
+from collections.abc import Iterator
+from io import StringIO
+from typing import Self, override
+
+from cell import Cell
+from constants import MAZE_CHARACTER_EMPTY, MAZE_CHARACTER_WALL
+from vector2 import Vector2
+
+GridIterable = tuple[Vector2, Cell]
+
+
+class Grid:
+    def __init__(self, items: list[list[Cell]]) -> None:
+        self._items = items
+        self._width = len(items[0]) if items else 0
+        self._height = len(items)
+
+    @classmethod
+    def from_size(cls, width: int, height: int) -> Self:
+        return cls([[Cell() for _ in range(width)] for _ in range(height)])
+
+    def get_width(self) -> int:
+        return self._width
+
+    def get_height(self) -> int:
+        return self._height
+
+    def __iter__(self) -> Iterator[GridIterable]:
+        """iterates over the items from left-to-right, top-to-bottom"""
+        for y in range(self._height):
+            for x in range(self._width):
+                yield Vector2(x, y), self._items[y][x]
+
+    def row(self, y: int) -> Iterator[GridIterable]:
+        """iterates a single row left-to-right at a given y coordinate"""
+        real_y = y if y > 0 else self._height - y
+        for x in range(self._width):
+            yield Vector2(x, real_y), self._items[y][x]
+
+    def column(self, x: int) -> Iterator[GridIterable]:
+        """iterates a single column top-to-bottom at a given x coordinate.
+        Negative columns work like in normal list access"""
+        real_x = x if x > 0 else self._width - x
+        for y in range(self._height):
+            yield Vector2(real_x, y), self._items[y][x]
+
+    def neighbor(self, position: Vector2, direction: Vector2) -> Cell | None:
+        """Returns reference to an item at a given position in a given
+        direction. Returns None when out of bounds"""
+        dest = position + direction
+        if dest.x < 0 or dest.y < 0:
+            return None
+        if dest.x > self._width:
+            return None
+        if dest.y > self._height:
+            return None
+        return self._items[dest.y][dest.x]
+
+    def get(self, coord: Vector2) -> Cell:
+        """Get value at a given coordinate.
+        TODO: check the bounds and show friendly error message"""
+        return self._items[coord.y][coord.x]
+
+    def set(self, coord: Vector2, value: Cell) -> None:
+        """Sets value at a given coordinate.
+        TODO: check the bounds and show friendly error message"""
+        self._items[coord.y][coord.x] = value
+
+    def to_pixels(self) -> list[list[bool]]:
+        """Pixels used for debug rendering"""
+        pixels = [
+            [False for _ in range(self.get_width() * 3)]
+            for _ in range(self.get_height() * 3)
+        ]
+
+        for pos, cell in self:
+            if cell.north:
+                pixels[pos.y * 3][pos.x * 3 + 0] = True
+                pixels[pos.y * 3][pos.x * 3 + 1] = True
+                pixels[pos.y * 3][pos.x * 3 + 2] = True
+            if cell.south:
+                pixels[pos.y * 3 + 2][pos.x * 3 + 0] = True
+                pixels[pos.y * 3 + 2][pos.x * 3 + 1] = True
+                pixels[pos.y * 3 + 2][pos.x * 3 + 2] = True
+            if cell.west:
+                pixels[pos.y * 3 + 0][pos.x * 3 + 0] = True
+                pixels[pos.y * 3 + 1][pos.x * 3 + 0] = True
+                pixels[pos.y * 3 + 2][pos.x * 3 + 0] = True
+            if cell.east:
+                pixels[pos.y * 3 + 0][pos.x * 3 + 2] = True
+                pixels[pos.y * 3 + 1][pos.x * 3 + 2] = True
+                pixels[pos.y * 3 + 2][pos.x * 3 + 2] = True
+        return pixels
+
+    @override
+    def __str__(self) -> str:
+        pixels = self.to_pixels()
+        buffer = StringIO()
+
+        for row in pixels:
+            for pixel in row:
+                buffer.write(
+                    MAZE_CHARACTER_WALL if pixel else MAZE_CHARACTER_EMPTY
+                )
+            buffer.write("\n")
+
+        return buffer.getvalue()
