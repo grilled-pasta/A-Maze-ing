@@ -25,7 +25,7 @@ class Maze:
 
     @override
     def __str__(self) -> str:
-        wall = "█"
+        wall = "x"
         empty = " "
         start = "S"
         end = "E"
