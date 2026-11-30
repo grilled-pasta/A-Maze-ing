@@ -48,6 +48,12 @@ class Maze:
 
         return cls(grid, entry_v, exit_v)
 
+    @classmethod
+    def from_pixels_file(cls, filename: str) -> "Maze":
+        with open(filename, "r") as file:
+            pixels_str = file.read()
+            return cls.from_pixels_str(pixels_str)
+
     def test(self) -> None:
         self.grid.get(Vector2(3, 4)).north = True
         self.solution.append(Direction.NORTH)
