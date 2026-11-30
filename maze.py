@@ -26,28 +26,7 @@ class Maze:
 
     @override
     def __str__(self) -> str:
-        pixels = [
-            [PixelChars.EMPTY for _ in range(self.grid.get_width() * 2 + 1)]
-            for _ in range(self.grid.get_height() * 2 + 1)
-        ]
-
-        for pos, cell in self.grid:
-            if cell.north:
-                pixels[pos.y * 2][pos.x * 2 + 0] = PixelChars.WALL
-                pixels[pos.y * 2][pos.x * 2 + 1] = PixelChars.WALL
-                pixels[pos.y * 2][pos.x * 2 + 2] = PixelChars.WALL
-            if cell.south:
-                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = PixelChars.WALL
-                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = PixelChars.WALL
-                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
-            if cell.west:
-                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = PixelChars.WALL
-                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = PixelChars.WALL
-                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = PixelChars.WALL
-            if cell.east:
-                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = PixelChars.WALL
-                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = PixelChars.WALL
-                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
+        pixels = self.grid.to_pixels()
 
         pixels[self.entry.y * 2 + 1][self.entry.x * 2 + 1] = PixelChars.ENTRY
         pixels[self.exit.y * 2 + 1][self.exit.x * 2 + 1] = PixelChars.EXIT
