@@ -4,6 +4,7 @@ from typing import Self, override
 
 from cell import Cell
 from constants import PixelChars
+from direction import Direction
 from vector2 import Vector2
 
 GridIterable = tuple[Vector2, Cell]
@@ -18,6 +19,31 @@ class Grid:
     @classmethod
     def from_size(cls, width: int, height: int) -> Self:
         return cls([[Cell() for _ in range(width)] for _ in range(height)])
+
+    @classmethod
+    def from_pixels_str(cls, pixels_str: str) -> Self:
+        lines = pixels_str.splitlines()
+        height = (len(lines) - 1) // 2
+        width = (len(lines[0]) - 1) // 2
+        grid = cls.from_size(width, height)
+
+        wall_char = PixelChars.WALL.value
+        for y in range(height):
+            for x in range(width):
+                pos = Vector2(x, y)
+                # top row
+                if lines[y * 2][x * 2 + 1] == wall_char:
+                    grid.get(pos).set_direction(Direction.NORTH, True)
+                # middle row
+                if lines[y * 2 + 1][x * 2] == wall_char:
+                    grid.get(pos).set_direction(Direction.WEST, True)
+                if lines[y * 2 + 1][x * 2 + 2] == wall_char:
+                    grid.get(pos).set_direction(Direction.EAST, True)
+                # bottom row
+                if lines[y * 2 + 2][x * 2 + 1] == wall_char:
+                    grid.get(pos).set_direction(Direction.SOUTH, True)
+
+        return grid
 
     def get_width(self) -> int:
         return self._width
@@ -106,3 +132,7 @@ class Grid:
             buffer.write("\n")
 
         return buffer.getvalue()
+
+    @override
+    def __eq__(self, other: object) -> bool:
+        return str(self) == str(other)
