@@ -31,30 +31,30 @@ class Maze:
         end = "E"
 
         pixels = [
-            [empty for _ in range(self.grid.get_width() * 3)]
-            for _ in range(self.grid.get_height() * 3)
+            [empty for _ in range(self.grid.get_width() * 2 + 1)]
+            for _ in range(self.grid.get_height() * 2 + 1)
         ]
 
         for pos, cell in self.grid:
             if cell.north:
-                pixels[pos.y * 3][pos.x * 3 + 0] = wall
-                pixels[pos.y * 3][pos.x * 3 + 1] = wall
-                pixels[pos.y * 3][pos.x * 3 + 2] = wall
+                pixels[pos.y * 2][pos.x * 2 + 0] = wall
+                pixels[pos.y * 2][pos.x * 2 + 1] = wall
+                pixels[pos.y * 2][pos.x * 2 + 2] = wall
             if cell.south:
-                pixels[pos.y * 3 + 2][pos.x * 3 + 0] = wall
-                pixels[pos.y * 3 + 2][pos.x * 3 + 1] = wall
-                pixels[pos.y * 3 + 2][pos.x * 3 + 2] = wall
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = wall
+                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = wall
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = wall
             if cell.west:
-                pixels[pos.y * 3 + 0][pos.x * 3 + 0] = wall
-                pixels[pos.y * 3 + 1][pos.x * 3 + 0] = wall
-                pixels[pos.y * 3 + 2][pos.x * 3 + 0] = wall
+                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = wall
+                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = wall
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = wall
             if cell.east:
-                pixels[pos.y * 3 + 0][pos.x * 3 + 2] = wall
-                pixels[pos.y * 3 + 1][pos.x * 3 + 2] = wall
-                pixels[pos.y * 3 + 2][pos.x * 3 + 2] = wall
+                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = wall
+                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = wall
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = wall
 
-        pixels[self.entry.y * 3 + 1][self.entry.x * 3 + 1] = start
-        pixels[self.exit.y * 3 + 1][self.exit.x * 3 + 1] = end
+        pixels[self.entry.y * 2 + 1][self.entry.x * 2 + 1] = start
+        pixels[self.exit.y * 2 + 1][self.exit.x * 2 + 1] = end
         buffer = StringIO()
 
         for row in pixels:

@@ -17,9 +17,7 @@ class TestMazeToString(unittest.TestCase):
             )
         )
 
-        self.assertEqual(
-            str(grid), "xxxxxx\nx    x\nx    x\nx    x\nx    x\nxxxxxx\n"
-        )
+        self.assertEqual(str(grid), "xxxxx\nx   x\nx   x\nx   x\nxxxxx\n")
 
 
 if __name__ == "__main__":

@@ -68,27 +68,27 @@ class Grid:
     def to_pixels(self) -> list[list[bool]]:
         """Pixels used for debug rendering"""
         pixels = [
-            [False for _ in range(self.get_width() * 3)]
-            for _ in range(self.get_height() * 3)
+            [False for _ in range(self.get_width() * 2 + 1)]
+            for _ in range(self.get_height() * 2 + 1)
         ]
 
         for pos, cell in self:
             if cell.north:
-                pixels[pos.y * 3][pos.x * 3 + 0] = True
-                pixels[pos.y * 3][pos.x * 3 + 1] = True
-                pixels[pos.y * 3][pos.x * 3 + 2] = True
+                pixels[pos.y * 2][pos.x * 2 + 0] = True
+                pixels[pos.y * 2][pos.x * 2 + 1] = True
+                pixels[pos.y * 2][pos.x * 2 + 2] = True
             if cell.south:
-                pixels[pos.y * 3 + 2][pos.x * 3 + 0] = True
-                pixels[pos.y * 3 + 2][pos.x * 3 + 1] = True
-                pixels[pos.y * 3 + 2][pos.x * 3 + 2] = True
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = True
+                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = True
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = True
             if cell.west:
-                pixels[pos.y * 3 + 0][pos.x * 3 + 0] = True
-                pixels[pos.y * 3 + 1][pos.x * 3 + 0] = True
-                pixels[pos.y * 3 + 2][pos.x * 3 + 0] = True
+                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = True
+                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = True
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = True
             if cell.east:
-                pixels[pos.y * 3 + 0][pos.x * 3 + 2] = True
-                pixels[pos.y * 3 + 1][pos.x * 3 + 2] = True
-                pixels[pos.y * 3 + 2][pos.x * 3 + 2] = True
+                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = True
+                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = True
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = True
         return pixels
 
     @override
