@@ -20,6 +20,34 @@ class Maze:
         self.exit = exit
         self.solution = [] if solution == None else solution
 
+    @classmethod
+    def from_pixels_str(cls, pixels_str: str) -> "Maze":
+        grid = Grid.from_pixels_str(pixels_str)
+        lines = pixels_str.splitlines()
+        height = (len(lines) - 1) // 2
+        width = (len(lines[0]) - 1) // 2
+
+        entry_v: Vector2 | None = None
+        exit_v: Vector2 | None = None
+        entry_char = PixelChars.ENTRY.value
+        exit_char = PixelChars.EXIT.value
+        for y in range(height):
+            for x in range(width):
+                pos = Vector2(x, y)
+                # middle row
+                if lines[y * 2 + 1][x * 2 + 1] == entry_char:
+                    entry_v = pos
+                elif lines[y * 2 + 1][x * 2 + 1] == exit_char:
+                    exit_v = pos
+
+        if entry_v == None:
+            raise Exception("Entry not found!")
+
+        if exit_v == None:
+            raise Exception("Exit not found!")
+
+        return cls(grid, entry_v, exit_v)
+
     def test(self) -> None:
         self.grid.get(Vector2(3, 4)).north = True
         self.solution.append(Direction.NORTH)
@@ -38,3 +66,7 @@ class Maze:
             buffer.write("\n")
 
         return buffer.getvalue()
+
+    @override
+    def __eq__(self, other: object) -> bool:
+        return str(self) == str(other)
