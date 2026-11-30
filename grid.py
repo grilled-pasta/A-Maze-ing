@@ -3,6 +3,7 @@ from io import StringIO
 from typing import Self, override
 
 from cell import Cell
+from constants import PixelChars
 from vector2 import Vector2
 
 GridIterable = tuple[Vector2, Cell]
@@ -65,43 +66,40 @@ class Grid:
         TODO: check the bounds and show friendly error message"""
         self._items[coord.y][coord.x] = value
 
-    def to_pixels(self) -> list[list[bool]]:
+    def to_pixels(self) -> list[list[PixelChars]]:
         """Pixels used for debug rendering"""
         pixels = [
-            [False for _ in range(self.get_width() * 2 + 1)]
+            [PixelChars.EMPTY for _ in range(self.get_width() * 2 + 1)]
             for _ in range(self.get_height() * 2 + 1)
         ]
 
         for pos, cell in self:
             if cell.north:
-                pixels[pos.y * 2][pos.x * 2 + 0] = True
-                pixels[pos.y * 2][pos.x * 2 + 1] = True
-                pixels[pos.y * 2][pos.x * 2 + 2] = True
+                pixels[pos.y * 2][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2][pos.x * 2 + 1] = PixelChars.WALL
+                pixels[pos.y * 2][pos.x * 2 + 2] = PixelChars.WALL
             if cell.south:
-                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = True
-                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = True
-                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = True
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
             if cell.west:
-                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = True
-                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = True
-                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = True
+                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = PixelChars.WALL
             if cell.east:
-                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = True
-                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = True
-                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = True
+                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = PixelChars.WALL
+                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
         return pixels
 
     @override
     def __str__(self) -> str:
-        wall = "x"
-        empty = " "
-
         pixels = self.to_pixels()
         buffer = StringIO()
 
         for row in pixels:
             for pixel in row:
-                buffer.write(wall if pixel else empty)
+                buffer.write(pixel.value)
             buffer.write("\n")
 
         return buffer.getvalue()

@@ -1,6 +1,7 @@
 from io import StringIO
 from typing import override
 
+from constants import PixelChars
 from direction import Direction
 from grid import Grid
 from vector2 import Vector2
@@ -25,41 +26,36 @@ class Maze:
 
     @override
     def __str__(self) -> str:
-        wall = "x"
-        empty = " "
-        start = "S"
-        end = "E"
-
         pixels = [
-            [empty for _ in range(self.grid.get_width() * 2 + 1)]
+            [PixelChars.EMPTY for _ in range(self.grid.get_width() * 2 + 1)]
             for _ in range(self.grid.get_height() * 2 + 1)
         ]
 
         for pos, cell in self.grid:
             if cell.north:
-                pixels[pos.y * 2][pos.x * 2 + 0] = wall
-                pixels[pos.y * 2][pos.x * 2 + 1] = wall
-                pixels[pos.y * 2][pos.x * 2 + 2] = wall
+                pixels[pos.y * 2][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2][pos.x * 2 + 1] = PixelChars.WALL
+                pixels[pos.y * 2][pos.x * 2 + 2] = PixelChars.WALL
             if cell.south:
-                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = wall
-                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = wall
-                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = wall
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 1] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
             if cell.west:
-                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = wall
-                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = wall
-                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = wall
+                pixels[pos.y * 2 + 0][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2 + 1][pos.x * 2 + 0] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 0] = PixelChars.WALL
             if cell.east:
-                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = wall
-                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = wall
-                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = wall
+                pixels[pos.y * 2 + 0][pos.x * 2 + 2] = PixelChars.WALL
+                pixels[pos.y * 2 + 1][pos.x * 2 + 2] = PixelChars.WALL
+                pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
 
-        pixels[self.entry.y * 2 + 1][self.entry.x * 2 + 1] = start
-        pixels[self.exit.y * 2 + 1][self.exit.x * 2 + 1] = end
+        pixels[self.entry.y * 2 + 1][self.entry.x * 2 + 1] = PixelChars.ENTRY
+        pixels[self.exit.y * 2 + 1][self.exit.x * 2 + 1] = PixelChars.EXIT
         buffer = StringIO()
 
         for row in pixels:
             for pixel in row:
-                buffer.write(pixel)
+                buffer.write(pixel.value)
             buffer.write("\n")
 
         return buffer.getvalue()
