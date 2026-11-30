@@ -128,6 +128,20 @@ class Maze:
         """Returns reference to a cell at a given position"""
         return self.grid[y][x]
 
+    def neighbor(self, x: int, y: int, direction: Direction) -> Cell | None:
+        """Returns reference to a cell at a given position in a given
+        direction. Returns None when out of bounds"""
+        dir_tup = direction.vector_tuple()
+        dest_x = x + dir_tup[1]
+        dest_y = y + dir_tup[0]
+        if dest_x < 0 or dest_y < 0:
+            return None
+        if dest_x > self.width:
+            return None
+        if dest_y > self.height:
+            return None
+        return self.grid[dest_y][dest_x]
+
     def test(self):
         self.grid[3][4].north = True
         self.solution.append(Direction.NORTH)
