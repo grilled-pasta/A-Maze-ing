@@ -34,7 +34,7 @@ class TestValidator(unittest.TestCase):
                 perfect=False,
             )
         )
-        grid.get(Vector2(1, 0)).set_direction(Direction.NORTH, False)
+        grid.set_cell_direction(Vector2(1, 0), Direction.NORTH, False)
         maze = Maze(grid, Vector2(0, 0), Vector2(1, 1))
         self.assertRaises(
             ValidationException, MazeValidator.external_borders, maze

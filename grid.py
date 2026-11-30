@@ -33,15 +33,15 @@ class Grid:
                 pos = Vector2(x, y)
                 # top row
                 if lines[y * 2][x * 2 + 1] == wall_char:
-                    grid.get(pos).set_direction(Direction.NORTH, True)
+                    grid.get_cell(pos).set_direction(Direction.NORTH, True)
                 # middle row
                 if lines[y * 2 + 1][x * 2] == wall_char:
-                    grid.get(pos).set_direction(Direction.WEST, True)
+                    grid.get_cell(pos).set_direction(Direction.WEST, True)
                 if lines[y * 2 + 1][x * 2 + 2] == wall_char:
-                    grid.get(pos).set_direction(Direction.EAST, True)
+                    grid.get_cell(pos).set_direction(Direction.EAST, True)
                 # bottom row
                 if lines[y * 2 + 2][x * 2 + 1] == wall_char:
-                    grid.get(pos).set_direction(Direction.SOUTH, True)
+                    grid.get_cell(pos).set_direction(Direction.SOUTH, True)
 
         return grid
 
@@ -82,15 +82,21 @@ class Grid:
             return None
         return self._items[dest.y][dest.x]
 
-    def get(self, coord: Vector2) -> Cell:
+    def get_cell(self, coord: Vector2) -> Cell:
         """Get value at a given coordinate.
         TODO: check the bounds and show friendly error message"""
         return self._items[coord.y][coord.x]
 
-    def set(self, coord: Vector2, value: Cell) -> None:
+    def set_cell(self, coord: Vector2, value: Cell) -> None:
         """Sets value at a given coordinate.
         TODO: check the bounds and show friendly error message"""
         self._items[coord.y][coord.x] = value
+
+    def set_cell_direction(
+        self, coord: Vector2, dir: Direction, value: bool
+    ) -> None:
+        """Sets a direction at the given coordinate."""
+        self.get_cell(coord).set_direction(dir, value)
 
     def to_pixels(self) -> list[list[PixelChars]]:
         """Pixels used for debug rendering"""
