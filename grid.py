@@ -93,7 +93,7 @@ class Grid:
 
     @override
     def __str__(self) -> str:
-        wall = "█"
+        wall = "x"
         empty = " "
 
         pixels = self.to_pixels()
