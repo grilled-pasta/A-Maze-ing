@@ -3,7 +3,6 @@ from io import StringIO
 from typing import Self, override
 
 from cell import Cell
-from constants import MAZE_CHARACTER_EMPTY, MAZE_CHARACTER_WALL
 from vector2 import Vector2
 
 GridIterable = tuple[Vector2, Cell]
@@ -94,14 +93,15 @@ class Grid:
 
     @override
     def __str__(self) -> str:
+        wall = "x"
+        empty = " "
+
         pixels = self.to_pixels()
         buffer = StringIO()
 
         for row in pixels:
             for pixel in row:
-                buffer.write(
-                    MAZE_CHARACTER_WALL if pixel else MAZE_CHARACTER_EMPTY
-                )
+                buffer.write(wall if pixel else empty)
             buffer.write("\n")
 
         return buffer.getvalue()

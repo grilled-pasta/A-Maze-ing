@@ -37,10 +37,10 @@ def main() -> None:
                 ],
             ]
         ),
-        entry=Vector2(0, 1),
-        exit=Vector2(2, 3),
+        entry=Vector2(1, 0),
+        exit=Vector2(3, 3),
     )
-    print(square.grid)
+    print(square)
 
     bordered_grid = BorderedMazeGenerator().generate_grid(
         Config(
@@ -60,13 +60,13 @@ def main() -> None:
         grid=Grid(
             [
                 [
-                    Cell(north=True, west=True),
+                    Cell(north=True, west=True, east=True),
                     Cell(north=True, west=True),
                     Cell(north=True, south=True),
                     Cell(north=True, east=True),
                 ],
                 [
-                    Cell(west=True),
+                    Cell(west=True, east=True),
                     Cell(west=True, south=True, east=True),
                     Cell(),
                     Cell(east=True, west=True),
@@ -85,8 +85,8 @@ def main() -> None:
                 ],
             ]
         ),
-        entry=(0, 1),
-        exit=(2, 3),
+        entry=Vector2(0, 1),
+        exit=Vector2(2, 3),
     )
     print(squigly.grid)
 

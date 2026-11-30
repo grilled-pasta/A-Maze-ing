@@ -19,6 +19,10 @@ class Cell:
         self.south = south
         self.west = west
 
+    @classmethod
+    def letter(cls) -> "Cell":
+        return cls(True, True, True, True)
+
     def set_direction(self, dir: Direction, value: bool) -> None:
         match dir:
             case Direction.NORTH:
