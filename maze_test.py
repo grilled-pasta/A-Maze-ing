@@ -5,8 +5,8 @@ from generator import BorderedMazeGenerator
 
 
 class TestMazeToString(unittest.TestCase):
-    def test_maze_to_string_square(self):
-        maze = BorderedMazeGenerator().generate_maze(
+    def test_maze_to_string_square(self) -> None:
+        grid = BorderedMazeGenerator().generate_grid(
             Config(
                 width=2,
                 height=2,
@@ -17,9 +17,7 @@ class TestMazeToString(unittest.TestCase):
             )
         )
 
-        self.assertEqual(
-            str(maze), "xxxxxx\nx    x\nx    x\nx    x\nx    x\nxxxxxx\n"
-        )
+        self.assertEqual(str(grid), "xxxxx\nx   x\nx   x\nx   x\nxxxxx\n")
 
 
 if __name__ == "__main__":
