@@ -1,7 +1,6 @@
 from config import Config
-from debug import debug_pretty_print_maze, debug_print_maze
+from debug import debug_print_maze
 from generator import (
-    BadMazeGenerator,
     OriginShiftMazeGenerator,
     BorderedMazeGenerator,
 )
@@ -40,8 +39,8 @@ def main():
         entry=(0, 1),
         exit=(2, 3),
     )
+    print(square)
     debug_print_maze(square)
-    debug_pretty_print_maze(square)
 
     rect = BorderedMazeGenerator().generate_maze(
         Config(
@@ -87,8 +86,7 @@ def main():
         entry=(0, 1),
         exit=(2, 3),
     )
-    debug_print_maze(squigly)
-    debug_pretty_print_maze(squigly)
+    print(squigly)
 
     config = Config(
         width=6,
@@ -103,8 +101,7 @@ def main():
     print("Origin Shift generator")
     maze = generator.generate_maze(config)
 
-    debug_print_maze(maze)
-    debug_pretty_print_maze(maze)
+    print(maze)
 
 
 if __name__ == "__main__":
