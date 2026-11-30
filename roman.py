@@ -1,6 +1,10 @@
 from config import Config
 from debug import debug_pretty_print_maze, debug_print_maze
-from generator import BadMazeGenerator, OriginShiftMazeGenerator
+from generator import (
+    BadMazeGenerator,
+    OriginShiftMazeGenerator,
+    BorderedMazeGenerator,
+)
 from maze import Cell, Maze
 
 
@@ -38,6 +42,19 @@ def main():
     )
     debug_print_maze(square)
     debug_pretty_print_maze(square)
+
+    rect = BorderedMazeGenerator().generate_maze(
+        Config(
+            width=5,
+            height=3,
+            entry=(2, 3),
+            exit=(5, 6),
+            output_file="todo",
+            perfect=False,
+        )
+    )
+    print("Rectangle")
+    print(rect)
 
     print("Squigly")
     squigly = Maze(

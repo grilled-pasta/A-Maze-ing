@@ -5,4 +5,4 @@ roman:
 
 .PHONY: TEST
 test:
-	python -m unittest discover --pattern "*_test.py"
+	python -m unittest discover --pattern "*_test.py" --catch

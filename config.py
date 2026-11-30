@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 Coordinate = tuple[int, int]
 
-PositiveInt = Annotated[int, Field(gt=0)]
+PositiveInt = Annotated[int, Field(ge=0)]
 
 
 class Config(BaseModel):

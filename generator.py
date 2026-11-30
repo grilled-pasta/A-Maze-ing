@@ -40,6 +40,28 @@ class BadMazeGenerator(MazeGenerator):
         return maze
 
 
+class BorderedMazeGenerator(MazeGenerator):
+    @override
+    def generate_maze(self, config: Config) -> Maze:
+        maze = Maze.empty_from_size(
+            width=config.width,
+            height=config.height,
+            entry=config.entry,
+            exit=config.exit,
+        )
+
+        for _, _, cell in maze.row(0):
+            cell.north = True
+        for _, _, cell in maze.row(-1):
+            cell.south = True
+        for _, _, cell in maze.column(0):
+            cell.west = True
+        for _, _, cell in maze.column(-1):
+            cell.east = True
+
+        return maze
+
+
 class OriginShiftMazeGenerator(MazeGenerator):
     def __init__(self, iteration_scale: int = 10):
         self.iteration_scale = iteration_scale

@@ -2,10 +2,11 @@ from os import DirEntry
 import random
 from collections.abc import Iterator
 from enum import Enum
-
+from io import StringIO
 from typing_extensions import override
 
 from config import Coordinate
+from constants import MAZE_CHARACTER_EMPTY, MAZE_CHARACTER_WALL
 
 
 class Direction(Enum):
@@ -124,6 +125,19 @@ class Maze:
             for x in range(self.width):
                 yield x, y, self.grid[y][x]
 
+    def row(self, y: int) -> Iterator[CellIterable]:
+        """iterates a single row left-to-right at a given y coordinate"""
+        real_y = y if y > 0 else self.height - y
+        for x in range(self.width):
+            yield x, real_y, self.grid[y][x]
+
+    def column(self, x: int) -> Iterator[CellIterable]:
+        """iterates a single column top-to-bottom at a given x coordinate.
+        Negative columns work like in normal list access"""
+        real_x = x if x > 0 else self.width - x
+        for y in range(self.height):
+            yield real_x, y, self.grid[y][x]
+
     def cell(self, x: int, y: int) -> Cell:
         """Returns reference to a cell at a given position"""
         return self.grid[y][x]
@@ -141,6 +155,46 @@ class Maze:
         if dest_y > self.height:
             return None
         return self.grid[dest_y][dest_x]
+
+    def to_pixels(self) -> list[list[bool]]:
+        """Pixels used for debug rendering"""
+        pixels = [
+            [False for _ in range(self.width * 3)]
+            for _ in range(self.height * 3)
+        ]
+
+        for x, y, cell in self:
+            if cell.north:
+                pixels[y * 3][x * 3 + 0] = True
+                pixels[y * 3][x * 3 + 1] = True
+                pixels[y * 3][x * 3 + 2] = True
+            if cell.south:
+                pixels[y * 3 + 2][x * 3 + 0] = True
+                pixels[y * 3 + 2][x * 3 + 1] = True
+                pixels[y * 3 + 2][x * 3 + 2] = True
+            if cell.west:
+                pixels[y * 3 + 0][x * 3 + 0] = True
+                pixels[y * 3 + 1][x * 3 + 0] = True
+                pixels[y * 3 + 2][x * 3 + 0] = True
+            if cell.east:
+                pixels[y * 3 + 0][x * 3 + 2] = True
+                pixels[y * 3 + 1][x * 3 + 2] = True
+                pixels[y * 3 + 2][x * 3 + 2] = True
+        return pixels
+
+    @override
+    def __str__(self) -> str:
+        pixels = self.to_pixels()
+        buffer = StringIO()
+
+        for row in pixels:
+            for pixel in row:
+                buffer.write(
+                    MAZE_CHARACTER_WALL if pixel else MAZE_CHARACTER_EMPTY
+                )
+            buffer.write("\n")
+
+        return buffer.getvalue()
 
     def test(self):
         self.grid[3][4].north = True
