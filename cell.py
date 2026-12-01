@@ -68,3 +68,7 @@ class Cell:
         if self.west:
             out[3] = "W"
         return "".join(out)
+
+    @override
+    def __repr__(self) -> str:
+        return self.__str__()

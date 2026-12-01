@@ -7,17 +7,22 @@ from generator import BorderedMazeGenerator
 from grid import Grid
 from vector2 import Vector2
 
+top_left = Cell(north=True, west=True)
+top_right = Cell(north=True, east=True)
+bottom_left = Cell(south=True, west=True)
+bottom_right = Cell(south=True, east=True)
+
 
 def test_grid() -> Grid:
     return Grid(
         [
             [
-                Cell(north=True, west=True),
-                Cell(north=True, east=True),
+                top_left,
+                top_right,
             ],
             [
-                Cell(south=True, west=True),
-                Cell(south=True, east=True),
+                bottom_left,
+                bottom_right,
             ],
         ]
     )
@@ -26,17 +31,13 @@ def test_grid() -> Grid:
 class TestGridToString(unittest.TestCase):
     def test_grid_get_cell(self) -> None:
         grid = test_grid()
-        self.assertEqual(
-            Cell(north=True, west=True), grid.get_cell(Vector2(0, 0))
-        )
-        self.assertEqual(
-            Cell(south=True, east=True), grid.get_cell(Vector2(1, 1))
-        )
+        self.assertEqual(top_left, grid.get_cell(Vector2(0, 0)))
+        self.assertEqual(bottom_right, grid.get_cell(Vector2(1, 1)))
 
     def test_grid_get_neighbor(self) -> None:
         grid = test_grid()
         self.assertEqual(
-            Cell(north=True, west=True),
+            top_left,
             grid.neighbor(Vector2(1, 0), Direction.WEST.as_vector()),
         )
         self.assertEqual(
@@ -44,7 +45,7 @@ class TestGridToString(unittest.TestCase):
         )
 
         self.assertEqual(
-            Cell(south=True, east=True),
+            bottom_right,
             grid.neighbor(Vector2(1, 0), Direction.SOUTH.as_vector()),
         )
         self.assertEqual(
