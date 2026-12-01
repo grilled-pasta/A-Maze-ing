@@ -44,6 +44,17 @@ class Cell:
         return self.north and self.east and self.south and self.west
 
     @override
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Cell):
+            return NotImplemented
+        return (
+            self.north == other.north
+            and self.east == other.east
+            and self.south == other.south
+            and self.west == other.west
+        )
+
+    @override
     def __str__(self) -> str:
         if self.is_letter():
             return "LLLL"
