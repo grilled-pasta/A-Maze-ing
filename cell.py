@@ -19,6 +19,10 @@ class Cell:
         self.south = south
         self.west = west
 
+    def copy(self) -> "Cell":
+        """Returns a copy of the cell"""
+        return Cell(self.north, self.east, self.south, self.west)
+
     @classmethod
     def letter(cls) -> "Cell":
         return cls(True, True, True, True)

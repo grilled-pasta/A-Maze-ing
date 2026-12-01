@@ -3,7 +3,7 @@ import unittest
 from cell import Cell
 from config import Config
 from direction import Direction
-from generator import BorderedMazeGenerator
+from generator import MazeGeneratorBordered
 from grid import Grid
 from vector2 import Vector2
 
@@ -52,7 +52,7 @@ class TestGridToString(unittest.TestCase):
             None, grid.neighbor(Vector2(1, 1), Direction.SOUTH.as_vector())
         )
 
-    def test_iterator(self):
+    def test_iterator(self) -> None:
         grid = test_grid()
 
         self.assertEqual(
@@ -65,7 +65,7 @@ class TestGridToString(unittest.TestCase):
             ],
         )
 
-    def test_row_iterator(self):
+    def test_row_iterator(self) -> None:
         grid = test_grid()
 
         self.assertEqual(
@@ -76,7 +76,7 @@ class TestGridToString(unittest.TestCase):
             ],
         )
 
-    def test_row_iterator_negative(self):
+    def test_row_iterator_negative(self) -> None:
         grid = test_grid()
 
         self.assertEqual(
@@ -87,7 +87,7 @@ class TestGridToString(unittest.TestCase):
             ],
         )
 
-    def test_column_iterator(self):
+    def test_column_iterator(self) -> None:
         grid = test_grid()
 
         self.assertEqual(
@@ -98,7 +98,7 @@ class TestGridToString(unittest.TestCase):
             ],
         )
 
-    def test_column_iterator_negative(self):
+    def test_column_iterator_negative(self) -> None:
         grid = test_grid()
 
         self.assertEqual(
@@ -115,7 +115,7 @@ class TestGridToString(unittest.TestCase):
         self.assertEqual(str(grid), "xxxxx\nx   x\nx   x\nx   x\nxxxxx\n")
 
     def test_grid_serialization_round_trip(self) -> None:
-        grid = BorderedMazeGenerator().generate_grid(
+        grid = MazeGeneratorBordered().generate_grid(
             Config(
                 width=2,
                 height=3,

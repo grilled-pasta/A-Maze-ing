@@ -1,6 +1,6 @@
 from cell import Cell
 from config import Config
-from generator import MazeGeneratorBordered
+from generator import MazeGeneratorBordered, MazeGeneratorDfs
 from grid import Grid
 from maze import Maze
 from vector2 import Vector2
@@ -42,6 +42,10 @@ def main() -> None:
     print("Squigly")
     squigly = Maze.from_pixels_file("maps/squigly.txt")
     print(squigly)
+
+    print("DFS")
+    dfs = MazeGeneratorDfs().generate_grid(Config.minimal(6, 4))
+    print(dfs)
 
 
 if __name__ == "__main__":

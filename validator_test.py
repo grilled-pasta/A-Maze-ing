@@ -2,7 +2,7 @@ import unittest
 
 from config import Config
 from direction import Direction
-from generator import BorderedMazeGenerator
+from generator import MazeGeneratorBordered
 from maze import Maze
 from validator import MazeValidator, ValidationException
 from vector2 import Vector2
@@ -10,7 +10,7 @@ from vector2 import Vector2
 
 class TestValidator(unittest.TestCase):
     def test_validator_external_borders(self) -> None:
-        grid = BorderedMazeGenerator().generate_grid(
+        grid = MazeGeneratorBordered().generate_grid(
             Config(
                 width=2,
                 height=3,
@@ -24,7 +24,7 @@ class TestValidator(unittest.TestCase):
         MazeValidator.external_borders(maze)
 
     def test_validator_external_borders_error(self) -> None:
-        grid = BorderedMazeGenerator().generate_grid(
+        grid = MazeGeneratorBordered().generate_grid(
             Config(
                 width=2,
                 height=3,
