@@ -52,6 +52,28 @@ class TestGridToString(unittest.TestCase):
             None, grid.neighbor(Vector2(1, 1), Direction.SOUTH.as_vector())
         )
 
+    def test_row_iterator(self):
+        grid = test_grid()
+
+        self.assertEqual(
+            list(grid.row(0)),
+            [
+                (Vector2(0, 0), top_left),
+                (Vector2(1, 0), top_right),
+            ],
+        )
+
+    def test_row_iterator_negative(self):
+        grid = test_grid()
+
+        self.assertEqual(
+            list(grid.row(-1)),
+            [
+                (Vector2(0, 1), bottom_left),
+                (Vector2(1, 1), bottom_right),
+            ],
+        )
+
     def test_grid_to_string_square(self) -> None:
         grid = test_grid()
 
