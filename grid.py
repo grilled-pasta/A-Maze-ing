@@ -127,17 +127,21 @@ class Grid:
         return pixels
 
     @override
+    def __eq__(self, other: object) -> bool:
+        return str(self) == str(other)
+
+    @override
     def __str__(self) -> str:
         pixels = self.to_pixels()
         buffer = StringIO()
 
         for row in pixels:
             for pixel in row:
-                buffer.write(pixel.value)
-            buffer.write("\n")
+                _ = buffer.write(pixel.value)
+            _ = buffer.write("\n")
 
         return buffer.getvalue()
 
     @override
-    def __eq__(self, other: object) -> bool:
-        return str(self) == str(other)
+    def __repr__(self) -> str:
+        return self.__str__()
