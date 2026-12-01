@@ -1,14 +1,14 @@
 import unittest
 
 from config import Config
-from generator import BorderedMazeGenerator
+from generator import MazeGeneratorBordered
 from maze import Maze
 from vector2 import Vector2
 
 
 class TestMazeToString(unittest.TestCase):
     def test_maze_serialization_round_trip(self) -> None:
-        grid = BorderedMazeGenerator().generate_grid(
+        grid = MazeGeneratorBordered().generate_grid(
             Config.minimal(2, 3, False)
         )
         maze = Maze(grid, Vector2(0, 0), Vector2(1, 2))
