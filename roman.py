@@ -1,6 +1,6 @@
 from cell import Cell
 from config import Config
-from generator import BorderedMazeGenerator
+from generator import MazeGeneratorBordered
 from grid import Grid
 from maze import Maze
 from vector2 import Vector2
@@ -26,7 +26,7 @@ def main() -> None:
     )
     print(square)
 
-    bordered_grid = BorderedMazeGenerator().generate_grid(
+    bordered_grid = MazeGeneratorBordered().generate_grid(
         Config(
             width=5,
             height=3,

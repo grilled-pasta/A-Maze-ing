@@ -1,37 +1,3 @@
-from abc import ABC, abstractmethod
-
-from typing_extensions import override
-
-from config import Config
-from grid import Grid
-
-
-class MazeGenerator(ABC):
-    @abstractmethod
-    def generate_grid(self, config: Config) -> Grid:
-        pass
-
-
-class BorderedMazeGenerator(MazeGenerator):
-    @override
-    def generate_grid(self, config: Config) -> Grid:
-        maze = Grid.from_size(
-            width=config.width,
-            height=config.height,
-        )
-
-        for _, cell in maze.row(0):
-            cell.north = True
-        for _, cell in maze.row(-1):
-            cell.south = True
-        for _, cell in maze.column(0):
-            cell.west = True
-        for _, cell in maze.column(-1):
-            cell.east = True
-
-        return maze
-
-
 # Bad experiment
 # class OriginShiftMazeGenerator(MazeGenerator):
 #     def __init__(self, iteration_scale: int = 10) -> None:
