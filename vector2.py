@@ -1,19 +1,41 @@
-from dataclasses import dataclass
+from typing import override
 
 
-@dataclass
 class Vector2:
     """Vector that represents positions or directions on the grid.
     x value grows left to right.
     y value grows top to bottom!
     """
 
-    x: int
-    y: int
+    def __init__(self, x: int, y: int) -> None:
+        self.x = x
+        self.y = y
 
-    def __post_init__(self) -> None:
-        if type(self.x) is not int or type(self.y) is not int:
-            raise TypeError("x and y must be integers")
+    @classmethod
+    def zero(cls) -> "Vector2":
+        return cls(0, 0)
+
+    @override
+    def __str__(self) -> str:
+        return f"Vector2(x={self.x}, y={self.y})"
+
+    @override
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Vector2):
+            return NotImplemented
+        return self.x == other.x and self.y == other.y
+
+    def __lt__(self, other: "Vector2") -> bool:
+        return self.x < other.x and self.y < other.y
+
+    def __le__(self, other: "Vector2") -> bool:
+        return self.x <= other.x and self.y <= other.y
+
+    def __gt__(self, other: "Vector2") -> bool:
+        return self.x > other.x and self.y > other.y
+
+    def __ge__(self, other: "Vector2") -> bool:
+        return self.x >= other.x and self.y >= other.y
 
     def __add__(self, other: "Vector2") -> "Vector2":
         return Vector2(self.x + other.x, self.y + other.y)
