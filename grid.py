@@ -17,8 +17,14 @@ class Grid:
         self._height = len(items)
 
     @classmethod
-    def from_size(cls, width: int, height: int) -> Self:
-        return cls([[Cell() for _ in range(width)] for _ in range(height)])
+    def from_size(
+        cls, width: int, height: int, initial_value: Cell | None = None
+    ) -> Self:
+        value = Cell() if initial_value == None else initial_value
+
+        return cls(
+            [[value.copy() for _ in range(width)] for _ in range(height)]
+        )
 
     @classmethod
     def from_pixels_str(cls, pixels_str: str) -> Self:

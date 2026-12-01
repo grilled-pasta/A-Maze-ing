@@ -1,8 +1,9 @@
 from typing import override
 
 from config import Config
-from generator.maze_generator import MazeGenerator
 from grid import Grid
+
+from .maze_generator import MazeGenerator
 
 
 class MazeGeneratorBordered(MazeGenerator):
