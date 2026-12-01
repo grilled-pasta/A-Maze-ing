@@ -13,32 +13,16 @@ def main() -> None:
             [
                 [
                     Cell(north=True, west=True),
-                    Cell(north=True),
-                    Cell(north=True),
                     Cell(north=True, east=True),
                 ],
                 [
-                    Cell(west=True),
-                    Cell(),
-                    Cell(),
-                    Cell(east=True),
-                ],
-                [
-                    Cell(west=True),
-                    Cell(),
-                    Cell(),
-                    Cell(east=True),
-                ],
-                [
                     Cell(south=True, west=True),
-                    Cell(south=True),
-                    Cell(south=True),
                     Cell(south=True, east=True),
                 ],
             ]
         ),
-        entry=Vector2(1, 0),
-        exit=Vector2(3, 3),
+        entry=Vector2(0, 0),
+        exit=Vector2(1, 1),
     )
     print(square)
 
