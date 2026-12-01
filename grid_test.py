@@ -74,6 +74,28 @@ class TestGridToString(unittest.TestCase):
             ],
         )
 
+    def test_column_iterator(self):
+        grid = test_grid()
+
+        self.assertEqual(
+            list(grid.column(0)),
+            [
+                (Vector2(0, 0), top_left),
+                (Vector2(0, 1), bottom_left),
+            ],
+        )
+
+    def test_column_iterator_negative(self):
+        grid = test_grid()
+
+        self.assertEqual(
+            list(grid.column(-1)),
+            [
+                (Vector2(1, 0), top_right),
+                (Vector2(1, 1), bottom_right),
+            ],
+        )
+
     def test_grid_to_string_square(self) -> None:
         grid = test_grid()
 
