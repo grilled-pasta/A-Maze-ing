@@ -51,6 +51,9 @@ class Grid:
     def get_height(self) -> int:
         return self._height
 
+    def get_size_vector(self) -> Vector2:
+        return Vector2(self._width, self._height)
+
     def __iter__(self) -> Iterator[GridIterable]:
         """iterates over the items from left-to-right, top-to-bottom"""
         for y in range(self._height):
@@ -59,28 +62,24 @@ class Grid:
 
     def row(self, y: int) -> Iterator[GridIterable]:
         """iterates a single row left-to-right at a given y coordinate"""
-        real_y = y if y > 0 else self._height - y
+        real_y = range(self._height)[y]
         for x in range(self._width):
-            yield Vector2(x, real_y), self._items[y][x]
+            yield Vector2(x, real_y), self.get_cell(Vector2(x, real_y))
 
     def column(self, x: int) -> Iterator[GridIterable]:
         """iterates a single column top-to-bottom at a given x coordinate.
         Negative columns work like in normal list access"""
-        real_x = x if x > 0 else self._width - x
+        real_x = range(self._width)[x]
         for y in range(self._height):
-            yield Vector2(real_x, y), self._items[y][x]
+            yield Vector2(real_x, y), self.get_cell(Vector2(real_x, y))
 
     def neighbor(self, position: Vector2, direction: Vector2) -> Cell | None:
         """Returns reference to an item at a given position in a given
         direction. Returns None when out of bounds"""
         dest = position + direction
-        if dest.x < 0 or dest.y < 0:
-            return None
-        if dest.x > self._width:
-            return None
-        if dest.y > self._height:
-            return None
-        return self._items[dest.y][dest.x]
+        if Vector2.zero() <= dest < self.get_size_vector():
+            return self.get_cell(dest)
+        return None
 
     def get_cell(self, coord: Vector2) -> Cell:
         """Get value at a given coordinate.

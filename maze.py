@@ -55,7 +55,7 @@ class Maze:
             return cls.from_pixels_str(pixels_str)
 
     def test(self) -> None:
-        self.grid.get(Vector2(3, 4)).north = True
+        self.grid.set_cell_direction(Vector2(3, 4), Direction.NORTH, True)
         self.solution.append(Direction.NORTH)
 
     @override
