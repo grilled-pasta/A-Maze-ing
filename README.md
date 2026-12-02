@@ -30,16 +30,7 @@ pip freeze > requirements.txt
 Iterate over the maze like so:
 
 ```py
-for y in range(maze.height):
-    for x in range(maze.width):
-        cell = maze.grid[y][x]
-
-```
-
-Or use an iterator:
-
-```py
-for x, y, cell in maze:
+for pos, cell in maze.grid:
     pass
 ```
 
