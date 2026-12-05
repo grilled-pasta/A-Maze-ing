@@ -7,7 +7,7 @@
 #    By: alkonsta <alkonsta@student.codam.nl>         +#+                     #
 #                                                    +#+                      #
 #    Created: 2026/12/05 00:12:21 by alkonsta      #+#    #+#                 #
-#    Updated: 2026/12/05 05:05:19 by alkonsta      ########   odam.nl         #
+#    Updated: 2026/12/05 05:25:32 by alkonsta      ########   odam.nl         #
 #                                                                             #
 # *************************************************************************** #
 
@@ -149,10 +149,7 @@ def print_maze(maze: Maze, solution_vectors: list[Vector2]) -> None:
                 if cell.south:
                     _ = stdout.write(f"{BLACK_BG}    {RESET}")
                 else:
-                    # if pos + Vector2(0, 1) in solution_vectors:
-                    #     _ = stdout.write(f"{WHITE_BG}  {RESET}")
-                    # else:
-                    _ = stdout.write(f"{WHITE_BG}    {RESET}")
+                    _ = stdout.write(f"{WHITE_BG}   {RESET}")
                 if x == grid.get_width() - 1:
                     pos = Vector2(x, y)
                     cell = grid.get_cell(pos)
