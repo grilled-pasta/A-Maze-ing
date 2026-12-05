@@ -7,7 +7,7 @@
 #    By: alkonsta <alkonsta@student.codam.nl>         +#+                     #
 #                                                    +#+                      #
 #    Created: 2026/12/05 00:12:21 by alkonsta      #+#    #+#                 #
-#    Updated: 2026/12/05 05:25:32 by alkonsta      ########   odam.nl         #
+#    Updated: 2026/12/05 06:30:22 by alkonsta      ########   odam.nl         #
 #                                                                             #
 # *************************************************************************** #
 
@@ -40,6 +40,14 @@ CYAN_BG = '\033[46m'
 WHITE_BG = '\033[47m'
 RESET = '\033[0m'
 
+TEAL = '\033[38;5;115m'
+
+BOLD_S = '\033[1m'
+BOLD_E = '\033[22m'
+
+DIM_S = '\033[2m'
+DIM_E = '\033[22m'
+
 
 def solution_to_vector(maze: Maze) -> list[Vector2]:
     res: list[Vector2] = []
@@ -60,39 +68,6 @@ def solution_to_vector(maze: Maze) -> list[Vector2]:
     return res
 
 
-# def render_cell(position: Vector2, cell: Cell, grid: Grid) -> Generator[str]:
-#     x, y = position.x, position.y
-#     # north_n = grid.neighbor(position, Vector2(y - 1, x))
-#     # east_n = grid.neighbor(position, Vector2(y, x + 1))
-#     south_n = grid.neighbor(position, Vector2(y + 1, x))
-#     west_n = grid.neighbor(position, Vector2(y, x - 1))
-#     if cell.north:
-#         yield f"{BLACK_BG}   {RESET}"
-#     else:
-#         yield f"{WHITE_BG}   {RESET}"
-#     if cell.west:
-#         yield f"{BLACK_BG} x {RESET}"
-#     else:
-#         yield f"{WHITE_BG}   {RESET}"
-#     if south_n is None and cell.south:
-#         yield f"{BLACK_BG}   {RESET}"
-#     if west_n is None and cell.west:
-#         yield f"{BLACK_BG}   {RESET}"
-#
-#
-# def move_cursor(x: int, y: int) -> None:
-#     res = f"\033[{y + 1};{x + 1}H"
-#     _ = stdout.write(res)
-#
-#
-# def draw_cell(position: Vector2, cell: Cell, grid: Grid) -> None:
-#     move_cursor(position.y * 3, position.x * 3)
-#
-#     for line in render_cell(position, cell, grid):
-#         _ = stdout.write(line)
-#         move_cursor(position.y * 3, position.x * 3 + 1)
-
-
 def print_maze(maze: Maze, solution_vectors: list[Vector2]) -> None:
     _ = stdout.write("\033[3J\033[2J\033[H")
     grid = maze.grid
@@ -108,7 +83,10 @@ def print_maze(maze: Maze, solution_vectors: list[Vector2]) -> None:
             if cell.north:
                 _ = stdout.write(f"{BLACK_BG}  {RESET}")
             else:
-                _ = stdout.write(f"{WHITE_BG}  {RESET}")
+                if pos in solution_vectors:
+                    _ = stdout.write(f"{MAGENTA_BG}  {RESET}")
+                else:
+                    _ = stdout.write(f"{WHITE_BG}  {RESET}")
             if x == grid.get_width() - 1:
                 pos = Vector2(x, y)
                 cell = grid.get_cell(pos)
@@ -125,7 +103,10 @@ def print_maze(maze: Maze, solution_vectors: list[Vector2]) -> None:
             if cell.west:
                 _ = stdout.write(f"{BLACK_BG}  {RESET}")
             else:
-                _ = stdout.write(f"{WHITE_BG}  {RESET}")
+                if pos in solution_vectors:
+                    _ = stdout.write(f"{MAGENTA_BG}  {RESET}")
+                else:
+                    _ = stdout.write(f"{WHITE_BG}  {RESET}")
             if pos in [maze.entry, maze.exit]:
                 _ = stdout.write(f"{CYAN_BG}  {RESET}")
             elif pos in solution_vectors:
@@ -165,6 +146,22 @@ def print_maze(maze: Maze, solution_vectors: list[Vector2]) -> None:
     _ = stdout.flush()
 
 
+def print_menu() -> int:
+    _ = stdout.write(f"{BOLD_S}=== A-Maze-ing ==={BOLD_E}\n")
+    _ = stdout.write(f"{DIM_S}{BOLD_S}\
+1. Re-generate a new maze{BOLD_E}{DIM_E}\n")
+    _ = stdout.write(f"{DIM_S}{BOLD_S}\
+2. Show / Hide the shortest path{BOLD_E}{DIM_E}\n")
+    _ = stdout.write(f"{DIM_S}{BOLD_S}\
+3. Rotate the wall colours{BOLD_E}{DIM_E}\n")
+    _ = stdout.write(f"{DIM_S}{BOLD_S}4. Quit{BOLD_E}{DIM_E}\n")
+    res = int(input(f"{BOLD_S}{TEAL}Choice? (1-4): \
+{RESET}{BOLD_E}"))
+    if res < 1 or res > 4:
+        raise ValueError("Invalid option")
+    return res
+
+
 def main() -> None:
     maze = Maze.from_pixels_file("maps/squigly.txt")
     maze.solution = [
@@ -187,8 +184,18 @@ def main() -> None:
     solution_vectors = solution_to_vector(maze)
     for i in range(len(solution_vectors)):
         print_maze(maze, solution_vectors[:i])
-    # print_maze(maze, solution_vectors)
-        time.sleep(0.1)
+        time.sleep(0.05)
+    try:
+        while res := print_menu() != 4:
+            if res == 1:
+                pass
+            if res == 2:
+                pass
+            if res == 3:
+                pass
+    except (KeyboardInterrupt, ValueError):
+        pass
+    _ = stdout.flush()
 
 
 if __name__ == "__main__":
