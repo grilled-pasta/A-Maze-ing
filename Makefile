@@ -1,8 +1,8 @@
 
 .PHONY: roman
 roman:
-	python roman.py
+	uv run python roman.py
 
 .PHONY: TEST
 test:
-	python -m unittest discover --pattern "*_test.py" --catch
+	uv run python -m unittest discover --pattern "*_test.py" --catch

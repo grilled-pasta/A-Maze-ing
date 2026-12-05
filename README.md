@@ -7,7 +7,25 @@ rvolovoy._
 
 # Resources
 
-## venv
+## venv -> uv
+Python Version __3.14.1__
+```bash
+pip install uv
+
+uv init --bare
+
+uv python pin 3.14.1
+
+uv add -r requirements.txt
+
+uv sync
+
+# usage
+uv run python file.py
+uv add package-name
+```
+
+
 
 Create env with:
 
@@ -39,6 +57,7 @@ for pos, cell in maze.grid:
 - [Fun generator](https://www.asciiart.eu/ascii-maze-generator)
 - Origin Shift: simple and makes perfect maze.
   [Youtube](https://www.youtube.com/watch?v=zbXKcDVV4G0)
+
 
 # TODO
 
