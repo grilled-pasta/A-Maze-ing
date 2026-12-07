@@ -39,7 +39,7 @@ class MazeGeneratorOriginShift(MazeGenerator):
             while True:
                 prev = direction
                 direction = Direction.random(self._random)
-                if prev == direction:
+                if prev == -direction:
                     continue
                 dest = origin + direction.as_vector()
                 if Vector2.zero() <= dest < self._size:
