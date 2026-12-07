@@ -23,24 +23,21 @@ class MazeGeneratorOriginShift(MazeGenerator):
 
         nodes[-1][-1] = None
 
-        # iterations = 10
         iterations = self._size.x * self._size.y * iteration_scale
 
         direction: Direction = Direction.WEST
         for _ in range(iterations):
-            # move it
-            print("moving it", "origin", origin, "dir", direction)
+            # shift the origin
             nodes[origin.y][origin.x] = direction
             vector = direction.as_vector()
             origin += vector
             nodes[origin.y][origin.x] = None
 
-            # go to a random direction
+            # go to a random valid direction
             while True:
                 direction = Direction.random(self._random)
                 dest = origin + direction.as_vector()
                 if Vector2.zero() <= dest < self._size:
-                    print("picked random direction", direction)
                     break
 
         self._nodes_to_grid(nodes)
