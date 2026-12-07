@@ -1,4 +1,4 @@
-from generator import MazeGeneratorBfs, MazeGeneratorDfs
+from generator import MazeGeneratorBfs, MazeGeneratorDfs, MazeGeneratorFuzzyBfs
 from maze import Maze
 from vector2 import Vector2
 
@@ -21,6 +21,9 @@ def main() -> None:
     print(grid)
     # grid = MazeGeneratorBfs.minimal(Vector2(30, 10)).generate()
     # print(grid)
+    print("Fuzzy BFS")
+    grid = MazeGeneratorFuzzyBfs.minimal(Vector2(30, 10), 5).generate()
+    print(grid)
 
 
 if __name__ == "__main__":
