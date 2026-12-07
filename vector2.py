@@ -15,6 +15,10 @@ class Vector2:
     def zero(cls) -> "Vector2":
         return cls(0, 0)
 
+    @classmethod
+    def from_tuple(cls, t: tuple[int, int]) -> Vector2:
+        return cls(t[0], t[1])
+
     @override
     def __str__(self) -> str:
         return f"Vector2(x={self.x}, y={self.y})"

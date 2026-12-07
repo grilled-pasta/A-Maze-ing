@@ -27,6 +27,17 @@ class Cell:
     def letter(cls) -> "Cell":
         return cls(True, True, True, True)
 
+    def has_direction(self, dir: Direction) -> bool:
+        match dir:
+            case Direction.NORTH:
+                return self.north
+            case Direction.EAST:
+                return self.east
+            case Direction.SOUTH:
+                return self.south
+            case Direction.WEST:
+                return self.west
+
     def set_direction(self, dir: Direction, value: bool) -> None:
         match dir:
             case Direction.NORTH:

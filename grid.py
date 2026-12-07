@@ -87,6 +87,14 @@ class Grid:
             return self.get_cell(dest)
         return None
 
+    def get_neighbor_must(self, position: Vector2, direction: Vector2) -> Cell:
+        """Returns reference to an item at a given position in a given
+        direction. Raises exception when out of bounds"""
+        dest = position + direction
+        if Vector2.zero() <= dest < self.get_size_vector():
+            return self.get_cell(dest)
+        raise Exception("neighbor out of bounds")
+
     def get_cell(self, coord: Vector2) -> Cell:
         """Get value at a given coordinate.
         TODO: check the bounds and show friendly error message"""
