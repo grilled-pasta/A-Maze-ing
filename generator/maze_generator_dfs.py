@@ -10,14 +10,41 @@ from vector2 import Vector2
 from .maze_generator import MazeGenerator
 
 
+def get_span_dir(self: Cell) -> Direction | None:
+    if self.north:
+        return Direction.NORTH
+    if self.east:
+        return Direction.EAST
+    if self.south:
+        return Direction.SOUTH
+    if self.west:
+        return Direction.WEST
+    return None
+
+
+def set_span_dir(self: Cell, dir: Direction) -> None:
+    self.north = False
+    self.east = False
+    self.south = False
+    self.west = False
+    match dir:
+        case Direction.NORTH:
+            self.north = True
+        case Direction.EAST:
+            self.east = True
+        case Direction.SOUTH:
+            self.south = True
+        case Direction.WEST:
+            self.west = True
+
+
 class Dfs:
     def __init__(self, maze: Grid, seed: int) -> None:
         self.maze = maze
-        # hacky: using north as visited flag...
-        # TODO: bring back generic
-        self.visited = Grid.from_size(
-            maze.get_width(), maze.get_height(), Cell()
-        )
+        # TODO: hacky span tree cell wrapper
+        # spanning tree
+        # https://en.wikipedia.org/wiki/Spanning_tree
+        self.span = Grid.from_size(maze.get_width(), maze.get_height(), Cell())
         self.random = random.Random(seed)
 
     def run(self, entry: Vector2) -> None:
@@ -27,42 +54,25 @@ class Dfs:
         # cell = self.maze.get_cell(position)
         # if not cell.has_direction(direction):
         #     return False
-        neighbor = self.visited.neighbor(position, direction.as_vector())
+        neighbor = self.span.neighbor(position, direction.as_vector())
         if neighbor is None:
             return False
-        # not visited is a candidate
-        return not neighbor.north
+        return get_span_dir(neighbor) == None
 
-    # def __get_candidates(self, pos: Vector2) -> list[Direction]:
-    #     candidates: list[Direction] = []
-    #
-    #     def append_if_candidate(dir: Direction) -> None:
-    #         if self.__is_candidate(pos, dir):
-    #             candidates.append(dir)
-    #
-    #     append_if_candidate(Direction.NORTH)
-    #     append_if_candidate(Direction.EAST)
-    #     append_if_candidate(Direction.SOUTH)
-    #     append_if_candidate(Direction.WEST)
-    #     return candidates
+    def __get_candidates(self, pos: Vector2) -> list[Direction]:
+        candidates: list[Direction] = []
 
-    def __visited_count(self, pos: Vector2) -> int:
-        count = 0
+        def append_if_candidate(dir: Direction) -> None:
+            if self.__is_candidate(pos, dir):
+                candidates.append(dir)
 
-        def was_visited(dir: Direction) -> int:
-            neighbor = self.visited.neighbor(pos, dir.as_vector())
-            if neighbor is None:
-                return False
-            return neighbor.north
+        append_if_candidate(Direction.NORTH)
+        append_if_candidate(Direction.EAST)
+        append_if_candidate(Direction.SOUTH)
+        append_if_candidate(Direction.WEST)
+        return candidates
 
-        count += was_visited(Direction.NORTH)
-        count += was_visited(Direction.EAST)
-        count += was_visited(Direction.SOUTH)
-        count += was_visited(Direction.WEST)
-
-        return count
-
-    def __mark_visited(self, position: Vector2, dir_vec: Vector2) -> None:
+    def __connect_cells(self, position: Vector2, dir_vec: Vector2) -> None:
         # break the wall on this cell
         self.maze.get_cell(position).set_direction(
             Direction.from_vector(dir_vec), False
@@ -73,27 +83,26 @@ class Dfs:
             Direction.from_vector(-dir_vec), False
         )
 
-        # mark as visited
-        self.visited.get_cell(position).set_direction(Direction.NORTH, True)
+        set_span_dir(
+            self.span.get_cell(position), Direction.from_vector(dir_vec)
+        )
 
     def visit_random(self, position: Vector2) -> None:
 
         # which positions can we visit next?
-        candidates: list[Direction] = [
-            Direction.NORTH,
-            Direction.EAST,
-            Direction.SOUTH,
-            Direction.WEST,
-        ]
-
+        candidates = self.__get_candidates(position)
+        if len(candidates) == 0:
+            # TODO: hacky hack... need to block self...
+            set_span_dir(
+                self.span.get_cell(position),
+                Direction.NORTH,
+            )
         self.random.shuffle(candidates)
         for direction in candidates:
-            if self.__visited_count(position) > 2:
-                return
             if self.__is_candidate(position, direction):
                 # print(f"VISING {position}, cand {candidates}:\n{self.maze}\n")
                 vec = direction.as_vector()
-                self.__mark_visited(position, vec)
+                self.__connect_cells(position, vec)
                 # print(f"VISING {position}, going {direction}:\n{self.maze}\n")
                 self.visit_random(position + direction.as_vector())
 

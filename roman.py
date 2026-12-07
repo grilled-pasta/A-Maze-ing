@@ -46,6 +46,8 @@ def main() -> None:
     print("DFS")
     dfs = MazeGeneratorDfs().generate_grid(Config.minimal(6, 4))
     print(dfs)
+    dfs = MazeGeneratorDfs().generate_grid(Config.minimal(30, 10))
+    print(dfs)
 
 
 if __name__ == "__main__":
