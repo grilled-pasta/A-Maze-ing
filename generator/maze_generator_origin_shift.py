@@ -37,10 +37,7 @@ class MazeGeneratorOriginShift(MazeGenerator):
 
             # go to a random direction
             while True:
-                prev = direction
                 direction = Direction.random(self._random)
-                if prev == -direction:
-                    continue
                 dest = origin + direction.as_vector()
                 if Vector2.zero() <= dest < self._size:
                     print("picked random direction", direction)
