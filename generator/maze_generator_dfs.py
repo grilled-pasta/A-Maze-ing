@@ -2,7 +2,6 @@ import random
 from typing import override
 
 from cell import Cell
-from config import Config
 from direction import Direction
 from grid import Grid
 from vector2 import Vector2
@@ -39,13 +38,13 @@ def set_span_dir(self: Cell, dir: Direction) -> None:
 
 
 class Dfs:
-    def __init__(self, maze: Grid, seed: int) -> None:
+    def __init__(self, maze: Grid, random: random.Random) -> None:
         self.maze = maze
         # TODO: hacky span tree cell wrapper
         # spanning tree
         # https://en.wikipedia.org/wiki/Spanning_tree
         self.span = Grid.from_size(maze.get_width(), maze.get_height(), Cell())
-        self.random = random.Random(seed)
+        self.random = random
 
     def run(self, entry: Vector2) -> None:
         self.visit_random(entry)
@@ -103,30 +102,9 @@ class Dfs:
                 self.visit_random(position + direction.as_vector())
 
 
-def set_maze_walls(maze: Grid, value: bool) -> None:
-    for _, cell in maze.row(0):
-        cell.north = value
-    for _, cell in maze.row(-1):
-        cell.south = value
-    for _, cell in maze.column(0):
-        cell.west = value
-    for _, cell in maze.column(-1):
-        cell.east = value
-
-
 class MazeGeneratorDfs(MazeGenerator):
     @override
-    def generate_grid(self, config: Config) -> Grid:
-        maze = Grid.from_size(
-            width=config.width,
-            height=config.height,
-            initial_value=Cell(True, True, True, True),
-        )
-        dfs = Dfs(maze, 1)
-        dfs.run(Vector2.from_tuple(config.entry))
-
-        # set_maze_walls(maze, True)
-
-        return maze
-
-    # def __dfs(self, maze: Grid, visited: Grid)
+    def _generate(self) -> None:
+        self._fill_the_grid()
+        dfs = Dfs(self._grid, self._random)
+        dfs.run(self._entry)
