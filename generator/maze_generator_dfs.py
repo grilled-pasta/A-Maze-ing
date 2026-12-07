@@ -51,9 +51,6 @@ class Dfs:
         self.visit_random(entry)
 
     def __is_candidate(self, position: Vector2, direction: Direction) -> bool:
-        # cell = self.maze.get_cell(position)
-        # if not cell.has_direction(direction):
-        #     return False
         neighbor = self.span.neighbor(position, direction.as_vector())
         if neighbor is None:
             return False
@@ -103,7 +100,6 @@ class Dfs:
                 # print(f"VISING {position}, cand {candidates}:\n{self.maze}\n")
                 vec = direction.as_vector()
                 self.__connect_cells(position, vec)
-                # print(f"VISING {position}, going {direction}:\n{self.maze}\n")
                 self.visit_random(position + direction.as_vector())
 
 
