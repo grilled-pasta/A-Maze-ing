@@ -49,36 +49,18 @@ class MazeGeneratorOriginShift(MazeGenerator):
         self._nodes_to_grid(nodes)
 
     def _nodes_to_grid(self, nodes: list[list[Direction | None]]) -> None:
-        # first pass. create walls
-        def pass0(pos: Vector2, dir: Direction) -> None:
-            if dir == Direction.NORTH or dir == Direction.SOUTH:
-                self._grid.set_cell_direction(pos, Direction.EAST, True)
-                self._grid.set_cell_direction(pos, Direction.WEST, True)
-            elif dir == Direction.EAST or dir == Direction.WEST:
-                self._grid.set_cell_direction(pos, Direction.NORTH, True)
-                self._grid.set_cell_direction(pos, Direction.SOUTH, True)
+        self._fill_the_grid()
 
-        # second pass. break in the direciton
-        def pass1(pos: Vector2, dir: Direction) -> None:
-            # print("pass1", "x", pos.x, "y", pos.y, "dir", dir)
-
-            # blow is not needed!
-            # self._grid.set_cell_direction(pos, dir, False)
-            self._grid.get_neighbor_must(pos, dir.as_vector()).set_direction(
-                -dir, False
-            )
-            # print("dir", self._grid.get_cell(pos))
-
+        # break out the connections
         for y in range(self._size.y):
             for x in range(self._size.x):
-                dir = nodes[y][x]
-                if dir:
-                    pass0(Vector2(x, y), dir)
-
-        for y in range(self._size.y):
-            for x in range(self._size.x):
-                dir = nodes[y][x]
-                if dir:
-                    pass1(Vector2(x, y), dir)
+                direction = nodes[y][x]
+                if direction is not None:
+                    pos = Vector2(x, y)
+                    neighbor = self._grid.get_neighbor_must(
+                        pos, direction.as_vector()
+                    )
+                    self._grid.set_cell_direction(pos, direction, False)
+                    neighbor.set_direction(-direction, False)
 
         self._border_the_grid()
