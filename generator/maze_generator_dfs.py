@@ -1,110 +1,35 @@
-import random
 from typing import override
 
-from cell import Cell
 from direction import Direction
-from grid import Grid
 from vector2 import Vector2
 
 from .maze_generator import MazeGenerator
-
-
-def get_span_dir(self: Cell) -> Direction | None:
-    if self.north:
-        return Direction.NORTH
-    if self.east:
-        return Direction.EAST
-    if self.south:
-        return Direction.SOUTH
-    if self.west:
-        return Direction.WEST
-    return None
-
-
-def set_span_dir(self: Cell, dir: Direction) -> None:
-    self.north = False
-    self.east = False
-    self.south = False
-    self.west = False
-    match dir:
-        case Direction.NORTH:
-            self.north = True
-        case Direction.EAST:
-            self.east = True
-        case Direction.SOUTH:
-            self.south = True
-        case Direction.WEST:
-            self.west = True
-
-
-class Dfs:
-    def __init__(self, maze: Grid, random: random.Random) -> None:
-        self.maze = maze
-        # TODO: hacky span tree cell wrapper
-        # spanning tree
-        # https://en.wikipedia.org/wiki/Spanning_tree
-        self.span = Grid.from_size(maze.get_width(), maze.get_height(), Cell())
-        self.random = random
-
-    def run(self, entry: Vector2) -> None:
-        self.visit_random(entry)
-
-    def __is_candidate(self, position: Vector2, direction: Direction) -> bool:
-        neighbor = self.span.neighbor(position, direction.as_vector())
-        if neighbor is None:
-            return False
-        return get_span_dir(neighbor) == None
-
-    def __get_candidates(self, pos: Vector2) -> list[Direction]:
-        candidates: list[Direction] = []
-
-        def append_if_candidate(dir: Direction) -> None:
-            if self.__is_candidate(pos, dir):
-                candidates.append(dir)
-
-        append_if_candidate(Direction.NORTH)
-        append_if_candidate(Direction.EAST)
-        append_if_candidate(Direction.SOUTH)
-        append_if_candidate(Direction.WEST)
-        return candidates
-
-    def __connect_cells(self, position: Vector2, dir_vec: Vector2) -> None:
-        # break the wall on this cell
-        self.maze.get_cell(position).set_direction(
-            Direction.from_vector(dir_vec), False
-        )
-
-        # break the wall on the next cell
-        self.maze.get_neighbor_must(position, dir_vec).set_direction(
-            Direction.from_vector(-dir_vec), False
-        )
-
-        set_span_dir(
-            self.span.get_cell(position), Direction.from_vector(dir_vec)
-        )
-
-    def visit_random(self, position: Vector2) -> None:
-
-        # which positions can we visit next?
-        candidates = self.__get_candidates(position)
-        if len(candidates) == 0:
-            # TODO: hacky hack... need to block self...
-            set_span_dir(
-                self.span.get_cell(position),
-                Direction.NORTH,
-            )
-        self.random.shuffle(candidates)
-        for direction in candidates:
-            if self.__is_candidate(position, direction):
-                # print(f"VISING {position}, cand {candidates}:\n{self.maze}\n")
-                vec = direction.as_vector()
-                self.__connect_cells(position, vec)
-                self.visit_random(position + direction.as_vector())
 
 
 class MazeGeneratorDfs(MazeGenerator):
     @override
     def _generate(self) -> None:
         self._fill_the_grid()
-        dfs = Dfs(self._grid, self._random)
-        dfs.run(self._entry)
+        visited = set[Vector2]()
+
+        def visit_random(pos: Vector2) -> None:
+            visited.add(pos)
+            for direction in self.__reacheable(pos):
+                next_pos = pos + direction.as_vector()
+                if next_pos not in visited:
+                    # print(f"CONNECTING {pos}, {direction}:\n{self._grid}\n")
+                    self._connect_cells(pos, direction.as_vector())
+                    visit_random(next_pos)
+
+        visit_random(self._entry)
+
+    def __reacheable(self, pos: Vector2) -> list[Direction]:
+        out = list[Direction]()
+        for dir in Direction:
+            if self._grid.neighbor(pos, dir.as_vector()) != None:
+                out.append(dir)
+
+        self._random.shuffle(out)
+        # if len(out) > 2:
+        #     out.pop()
+        return out

@@ -6,65 +6,17 @@
 #    By: rvolovoy <rvolovoy@student.codam.nl>                en                #
 #                                                             ⡠⢺⠀⡎⠉⡆           #
 #    Created: 2026/12/07 19:31:13 by rvolovoy                 ⠉⠹⠁⠣⠤⠃           #
-#    Updated: 2026/12/07 20:17:06 by rvolovoy                                  #
+#    Updated: 2026/12/07 20:21:21 by rvolovoy                                  #
 #                                                                              #
 # **************************************************************************** #
 
-import random
 from collections import deque
 from typing import override
 
-from cell import Cell
 from direction import Direction
-from grid import Grid
 from vector2 import Vector2
 
 from .maze_generator import MazeGenerator
-
-
-def get_span_dir(self: Cell) -> Direction | None:
-    if self.north:
-        return Direction.NORTH
-    if self.east:
-        return Direction.EAST
-    if self.south:
-        return Direction.SOUTH
-    if self.west:
-        return Direction.WEST
-    return None
-
-
-def set_span_dir(self: Cell, dir: Direction) -> None:
-    self.north = False
-    self.east = False
-    self.south = False
-    self.west = False
-    match dir:
-        case Direction.NORTH:
-            self.north = True
-        case Direction.EAST:
-            self.east = True
-        case Direction.SOUTH:
-            self.south = True
-        case Direction.WEST:
-            self.west = True
-
-
-class Bfs:
-    def __init__(self, maze: Grid, seed: int) -> None:
-        self.maze = maze
-        self.random = random.Random(seed)
-
-
-def set_maze_walls(maze: Grid, value: bool) -> None:
-    for _, cell in maze.row(0):
-        cell.north = value
-    for _, cell in maze.row(-1):
-        cell.south = value
-    for _, cell in maze.column(0):
-        cell.west = value
-    for _, cell in maze.column(-1):
-        cell.east = value
 
 
 class MazeGeneratorBfs(MazeGenerator):
