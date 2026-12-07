@@ -8,37 +8,21 @@ rvolovoy._
 # Resources
 
 ## venv -> uv
-Python Version __3.14.1__
+
+Python Version **3.14.1**
+
 ```bash
+# Install with pip
 pip install uv
 
-uv init --bare
+# Install as standalone
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
-uv python pin 3.14.1
+# Run a program
+uv run file.py
 
-uv add -r requirements.txt
-
-uv sync
-
-# usage
-uv run python file.py
+# Install a package
 uv add package-name
-```
-
-
-
-Create env with:
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-After installing new dependency run:
-
-```sh
-pip freeze > requirements.txt
 ```
 
 ## Coordinates
@@ -58,11 +42,10 @@ for pos, cell in maze.grid:
 - Origin Shift: simple and makes perfect maze.
   [Youtube](https://www.youtube.com/watch?v=zbXKcDVV4G0)
 
-
 # TODO
 
 - [ ] Makefile
-- [ ] Virtual env (venv)
+- [x] Virtual env (venv)
 - [ ] Creating a `.whl` package
 - [ ] LICENSE.md
 - [ ] Testing :)
