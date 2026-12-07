@@ -49,3 +49,6 @@ class Vector2:
 
     def __neg__(self) -> "Vector2":
         return Vector2(-self.x, -self.y)
+
+    def __hash__(self) -> int:
+        return hash((self.x, self.y))

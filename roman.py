@@ -1,6 +1,6 @@
 from cell import Cell
 from config import Config
-from generator import MazeGeneratorBordered, MazeGeneratorDfs
+from generator import MazeGeneratorDfs, MazeGeneratorBfs
 from grid import Grid
 from maze import Maze
 from vector2 import Vector2
@@ -47,6 +47,12 @@ def main() -> None:
     dfs = MazeGeneratorDfs().generate_grid(Config.minimal(6, 4))
     print(dfs)
     dfs = MazeGeneratorDfs().generate_grid(Config.minimal(30, 10))
+    print(dfs)
+
+    print("BFS")
+    dfs = MazeGeneratorBfs().generate_grid(Config.minimal(6, 4))
+    print(dfs)
+    dfs = MazeGeneratorBfs().generate_grid(Config.minimal(30, 10))
     print(dfs)
 
 
