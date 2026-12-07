@@ -1,4 +1,3 @@
-# Bad experiment
 from typing import override
 
 from direction import Direction
@@ -7,66 +6,79 @@ from vector2 import Vector2
 
 
 class MazeGeneratorOriginShift(MazeGenerator):
+    """Source https://www.youtube.com/watch?v=zbXKcDVV4G0"""
+
     @override
     def _generate(self) -> None:
         iteration_scale = 10
 
-        # size: tuple[int, int] = (config.height, config.width)
-        # origin: tuple[int, int] = (config.height, config.width)
-        origin = self._size.copy()
-        nodes = [
-            [Direction.EAST for _ in range(self._size.x + 1)]
-            for _ in range(self._size.y + 1)
+        origin = self._size.copy() - Vector2(1, 1)
+        nodes: list[list[Direction | None]] = [
+            [Direction.EAST for _ in range(self._size.x)]
+            for _ in range(self._size.y)
         ]
 
-        for y in range(self._size.y + 1):
+        for y in range(self._size.y):
             nodes[y][-1] = Direction.SOUTH
 
+        nodes[-1][-1] = None
+
+        # iterations = 10
         iterations = self._size.x * self._size.y * iteration_scale
+
         direction: Direction = Direction.WEST
         for _ in range(iterations):
-            # move to the last direction
-            # print("y", origin[0], "x", origin[1], "setting to", direction)
+            # move it
+            print("moving it", "origin", origin, "dir", direction)
             nodes[origin.y][origin.x] = direction
             vector = direction.as_vector()
             origin += vector
+            nodes[origin.y][origin.x] = None
 
-            # go a "random direction"
+            # go to a random direction
             while True:
+                prev = direction
                 direction = Direction.random(self._random)
-
+                if prev == direction:
+                    continue
                 dest = origin + direction.as_vector()
-                if Vector2.zero() <= dest <= self._size:
+                if Vector2.zero() <= dest < self._size:
+                    print("picked random direction", direction)
                     break
 
-        def safe_set_true(x: int, y: int, dir: Direction) -> None:
-            if x < 0 or x > self._size.x - 1:
-                return
-            if y < 0 or y > self._size.y - 1:
-                return
-            self._grid.set_cell_direction(Vector2(x, y), dir, True)
+        self._nodes_to_grid(nodes)
 
-        def set_values(x: int, y: int, dir: Direction) -> None:
-            # 1,1N -> 0,0E & 1,0W
-            # 1,1S -> 0,1E & 1,1W
-            # 1,1E -> 0,1S & 1,1N
-            # 1,1W -> 0,0S & 0,1N
-            if dir == Direction.NORTH:
-                safe_set_true(x - 1, y - 1, Direction.EAST)
-                safe_set_true(x, y - 1, Direction.WEST)
-            elif dir == Direction.SOUTH:
-                safe_set_true(x - 1, y, Direction.EAST)
-                safe_set_true(x, y, Direction.WEST)
-            elif dir == Direction.EAST:
-                safe_set_true(x, y - 1, Direction.SOUTH)
-                safe_set_true(x, y, Direction.NORTH)
-            elif dir == Direction.WEST:
-                safe_set_true(x - 1, y - 1, Direction.SOUTH)
-                safe_set_true(x - 1, y, Direction.NORTH)
+    def _nodes_to_grid(self, nodes: list[list[Direction | None]]) -> None:
+        # first pass. create walls
+        def pass0(pos: Vector2, dir: Direction) -> None:
+            if dir == Direction.NORTH or dir == Direction.SOUTH:
+                self._grid.set_cell_direction(pos, Direction.EAST, True)
+                self._grid.set_cell_direction(pos, Direction.WEST, True)
+            elif dir == Direction.EAST or dir == Direction.WEST:
+                self._grid.set_cell_direction(pos, Direction.NORTH, True)
+                self._grid.set_cell_direction(pos, Direction.SOUTH, True)
 
-        for y in range(self._size.y + 1):
-            for x in range(self._size.x + 1):
+        # second pass. break in the direciton
+        def pass1(pos: Vector2, dir: Direction) -> None:
+            # print("pass1", "x", pos.x, "y", pos.y, "dir", dir)
+
+            # blow is not needed!
+            # self._grid.set_cell_direction(pos, dir, False)
+            self._grid.get_neighbor_must(pos, dir.as_vector()).set_direction(
+                -dir, False
+            )
+            # print("dir", self._grid.get_cell(pos))
+
+        for y in range(self._size.y):
+            for x in range(self._size.x):
                 dir = nodes[y][x]
-                set_values(x, y, dir)
+                if dir:
+                    pass0(Vector2(x, y), dir)
+
+        for y in range(self._size.y):
+            for x in range(self._size.x):
+                dir = nodes[y][x]
+                if dir:
+                    pass1(Vector2(x, y), dir)
 
         self._border_the_grid()

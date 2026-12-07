@@ -43,3 +43,12 @@ class Direction(Enum):
                 return Direction.EAST
             case _:
                 return Direction.WEST
+
+    def __neg__(self) -> Direction:
+        if self == Direction.NORTH:
+            return Direction.SOUTH
+        elif self == Direction.SOUTH:
+            return Direction.NORTH
+        if self == Direction.EAST:
+            return Direction.WEST
+        return Direction.EAST

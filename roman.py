@@ -38,6 +38,12 @@ def main() -> None:
     generate_and_print(MazeGeneratorDfs, size, entry, exit)
     generate_and_print(MazeGeneratorBfs, size, entry, exit)
     generate_and_print(MazeGeneratorFuzzyBfs, size, entry, exit)
+    generate_and_print(
+        MazeGeneratorOriginShift, Vector2(2, 2), Vector2(0, 0), Vector2(1, 1)
+    )
+    generate_and_print(
+        MazeGeneratorOriginShift, Vector2(6, 6), Vector2(0, 0), Vector2(1, 1)
+    )
     generate_and_print(MazeGeneratorOriginShift, size, entry, exit)
 
 
