@@ -19,6 +19,9 @@ class Vector2:
     def from_tuple(cls, t: tuple[int, int]) -> Vector2:
         return cls(t[0], t[1])
 
+    def copy(self) -> Vector2:
+        return Vector2(self.x, self.y)
+
     @override
     def __str__(self) -> str:
         return f"Vector2(x={self.x}, y={self.y})"

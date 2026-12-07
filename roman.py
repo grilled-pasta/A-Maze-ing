@@ -5,6 +5,7 @@ from generator import (
     MazeGeneratorBfs,
     MazeGeneratorDfs,
     MazeGeneratorFuzzyBfs,
+    MazeGeneratorOriginShift,
 )
 from maze import Maze
 from vector2 import Vector2
@@ -37,6 +38,7 @@ def main() -> None:
     generate_and_print(MazeGeneratorDfs, size, entry, exit)
     generate_and_print(MazeGeneratorBfs, size, entry, exit)
     generate_and_print(MazeGeneratorFuzzyBfs, size, entry, exit)
+    generate_and_print(MazeGeneratorOriginShift, size, entry, exit)
 
 
 if __name__ == "__main__":

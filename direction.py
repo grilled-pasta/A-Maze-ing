@@ -1,4 +1,5 @@
 from enum import Enum
+from random import Random
 
 from vector2 import Vector2
 
@@ -29,3 +30,16 @@ class Direction(Enum):
         elif vec == Vector2(-1, 0):
             return Direction.WEST
         raise Exception("Invalid vector direction")
+
+    @classmethod
+    def random(cls, random: Random) -> Direction:
+        v = random.randint(0, 3)
+        match v:
+            case 0:
+                return Direction.NORTH
+            case 1:
+                return Direction.SOUTH
+            case 2:
+                return Direction.EAST
+            case _:
+                return Direction.WEST
