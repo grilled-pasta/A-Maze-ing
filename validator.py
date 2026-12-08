@@ -29,7 +29,7 @@ class MazeValidator:
     @staticmethod
     def entry_exit_position(maze: Maze) -> None:
         """Entry and exit exist and are different, inside the maze bounds."""
-        if maze.entry == maze.entry:
+        if maze.entry == maze.exit:
             raise ValidationException("same entry and exit")
 
         def check_bounds(vec: Vector2, name: str) -> None:

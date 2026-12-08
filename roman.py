@@ -46,10 +46,7 @@ def fuzz_many(
                     f"Validation failure: {cls.__name__}, "
                     f"seed = {seed}, error = {e}"
                 )
-
-    # maze = Maze(grid, entry, exit)
-    #
-    # print(f"{cls.__name__}\n{maze}")
+                print(maze)
 
 
 def main() -> None:
@@ -61,16 +58,18 @@ def main() -> None:
     entry = Vector2(0, 0)
     exit = size - Vector2(1, 1)
 
-    generate_and_print(MazeGeneratorDfs, size, entry, exit)
-    generate_and_print(MazeGeneratorBfs, size, entry, exit)
-    generate_and_print(MazeGeneratorFuzzyBfs, size, entry, exit)
-    generate_and_print(
-        MazeGeneratorOriginShift, Vector2(2, 2), Vector2(0, 0), Vector2(1, 1)
-    )
-    generate_and_print(
-        MazeGeneratorOriginShift, Vector2(6, 6), Vector2(0, 0), Vector2(1, 1)
-    )
-    generate_and_print(MazeGeneratorOriginShift, size, entry, exit)
+    # print("entry", entry, "exit", exit)
+
+    # generate_and_print(MazeGeneratorDfs, size, entry, exit)
+    # generate_and_print(MazeGeneratorBfs, size, entry, exit)
+    # generate_and_print(MazeGeneratorFuzzyBfs, size, entry, exit)
+    # generate_and_print(
+    #     MazeGeneratorOriginShift, Vector2(2, 2), Vector2(0, 0), Vector2(1, 1)
+    # )
+    # generate_and_print(
+    #     MazeGeneratorOriginShift, Vector2(6, 6), Vector2(0, 0), Vector2(1, 1)
+    # )
+    # generate_and_print(MazeGeneratorOriginShift, size, entry, exit)
 
     fuzz_many([MazeGeneratorDfs], size, entry, exit, 1)
 
