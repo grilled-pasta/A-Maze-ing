@@ -1,5 +1,3 @@
-from typing import Type
-
 from generator import (
     MazeGenerator,
     MazeGeneratorBfs,
@@ -8,6 +6,7 @@ from generator import (
     MazeGeneratorOriginShift,
 )
 from maze import Maze
+from validator import MazeValidator
 from vector2 import Vector2
 
 
@@ -24,6 +23,33 @@ def generate_and_print(
     maze = Maze(grid, entry, exit)
 
     print(f"{cls.__name__}\n{maze}")
+
+
+def fuzz_many(
+    clss: list[type[MazeGenerator]],
+    size: Vector2,
+    entry: Vector2,
+    exit: Vector2,
+    count: int,
+) -> None:
+    validator = MazeValidator()
+    seed = 0
+    for seed in range(count):
+        for cls in clss:
+            generator = cls(size, entry, exit, seed)
+            grid = generator.generate()
+            maze = Maze(grid, entry, exit)
+            try:
+                validator.all(maze, True)
+            except Exception as e:
+                print(
+                    f"Validation failure: {cls.__name__}, "
+                    f"seed = {seed}, error = {e}"
+                )
+
+    # maze = Maze(grid, entry, exit)
+    #
+    # print(f"{cls.__name__}\n{maze}")
 
 
 def main() -> None:
@@ -45,6 +71,8 @@ def main() -> None:
         MazeGeneratorOriginShift, Vector2(6, 6), Vector2(0, 0), Vector2(1, 1)
     )
     generate_and_print(MazeGeneratorOriginShift, size, entry, exit)
+
+    fuzz_many([MazeGeneratorDfs], size, entry, exit, 1)
 
 
 if __name__ == "__main__":
