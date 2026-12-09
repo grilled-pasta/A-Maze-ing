@@ -56,10 +56,6 @@ class Maze:
             pixels_str = file.read()
             return cls.from_pixels_str(pixels_str)
 
-    def test(self) -> None:
-        self.grid.set_cell_direction(Vector2(3, 4), Direction.NORTH, True)
-        self.solution.append(Direction.NORTH)
-
     @override
     def __str__(self) -> str:
         pixels = self.grid.to_pixels()

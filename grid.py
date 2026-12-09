@@ -116,12 +116,6 @@ class Grid:
         TODO: check the bounds and show friendly error message"""
         self._items[coord.y][coord.x] = value
 
-    def set_cell_direction(
-        self, coord: Vector2, dir: Direction, value: bool
-    ) -> None:
-        """Sets a direction at the given coordinate."""
-        self.get_cell(coord).set_wall(dir, value)
-
     def to_pixels(self) -> list[list[PixelChars]]:
         """Pixels used for debug rendering"""
         pixels = [

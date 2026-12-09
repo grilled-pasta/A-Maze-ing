@@ -52,8 +52,9 @@ class MazeGeneratorOriginShift(MazeGenerator):
                 direction = nodes[y][x]
                 if direction is not None:
                     pos = Vector2(x, y)
+                    cell = self._grid.get_cell(pos)
                     neighbor = self._grid.get_neighbor_must(pos, direction)
-                    self._grid.set_cell_direction(pos, direction, False)
+                    cell.set_wall(direction, False)
                     neighbor.set_wall(-direction, False)
 
         self._border_the_grid()
