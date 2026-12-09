@@ -11,7 +11,8 @@ class MazeGeneratorOriginShift(MazeGenerator):
 
     @override
     def _generate(self) -> None:
-        iteration_scale = 10
+        # need lots of iterations, as around 2 it gets stuck
+        iteration_scale = 30
 
         origin = self._size.copy() - Vector2(1, 1)
         nodes: list[list[Direction | None]] = [
@@ -23,23 +24,22 @@ class MazeGeneratorOriginShift(MazeGenerator):
             nodes[y][-1] = Direction.SOUTH
 
         apply_42_on_spanning_tree(self._grid.get_size_vector(), nodes)
-        nodes[-1][-1] = None
+        nodes[origin.y][origin.x] = None
 
         iterations = self._size.x * self._size.y * iteration_scale
 
         direction: Direction = Direction.WEST
         for _ in range(iterations):
-            # shift the origin
-            nodes[origin.y][origin.x] = direction
-            origin += direction.value
-            nodes[origin.y][origin.x] = None
-
             # go to a random valid direction
             while True:
                 direction = Direction.random(self._random)
                 n = self._grid.get_neighbor(origin, direction)
                 if n != None and not n.is_solid():
                     break
+            # shift the origin
+            nodes[origin.y][origin.x] = direction
+            origin += direction.value
+            nodes[origin.y][origin.x] = None
 
         self._nodes_to_grid(nodes)
 
@@ -54,6 +54,11 @@ class MazeGeneratorOriginShift(MazeGenerator):
                     pos = Vector2(x, y)
                     cell = self._grid.get_cell(pos)
                     neighbor = self._grid.get_neighbor_must(pos, direction)
+                    if neighbor.is_solid():
+                        raise Exception(
+                            f"Solid neighbor pos {pos}, dir {direction} cell {cell}, nei {neighbor}"
+                        )
+
                     cell.set_wall(direction, False)
                     neighbor.set_wall(-direction, False)
 
