@@ -52,3 +52,9 @@ class Direction(Enum):
         if self == Direction.EAST:
             return Direction.WEST
         return Direction.EAST
+
+    def __str__(self) -> str:
+        return self.name.lower()
+
+    def __repr__(self) -> str:
+        return str(self)

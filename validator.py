@@ -105,42 +105,15 @@ class MazeValidator:
         """each neighbouring cell must have the same wall if any."""
         grid = maze.grid
         for pos, cell in grid:
-            if (
-                cell.north
-                and (n := grid.neighbor(pos, Direction.NORTH.as_vector()))
-                is not None
-                and not n.south
-            ):
-                raise ValidationException(
-                    f"invalid north to south border: {pos}"
-                )
-            if (
-                cell.east
-                and (n := grid.neighbor(pos, Direction.EAST.as_vector()))
-                is not None
-                and not n.west
-            ):
-                raise ValidationException(
-                    f"invalid east to west border: {pos}"
-                )
-            if (
-                cell.south
-                and (n := grid.neighbor(pos, Direction.SOUTH.as_vector()))
-                is not None
-                and not n.north
-            ):
-                raise ValidationException(
-                    f"invalid south to north border: {pos}"
-                )
-            if (
-                cell.west
-                and (n := grid.neighbor(pos, Direction.WEST.as_vector()))
-                is not None
-                and not n.east
-            ):
-                raise ValidationException(
-                    f"invalid west to east border: {pos}"
-                )
+            for dir, has_wall in cell.directions():
+                if (
+                    has_wall
+                    and (n := grid.neighbor(pos, dir.as_vector())) is not None
+                    and not n.has_direction(-dir)
+                ):
+                    raise ValidationException(
+                        f"invalid {dir} to {-dir} border: {pos}"
+                    )
 
     @staticmethod
     def open_areas(maze: Maze) -> None:

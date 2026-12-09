@@ -1,3 +1,4 @@
+from collections.abc import Generator
 from typing import override
 
 from direction import Direction
@@ -68,6 +69,15 @@ class Cell:
         if not self.north or not self.east or not self.south or not self.west:
             raise Exception("Invalid cell: not fully solid")
         return True
+
+    def directions(self) -> Generator[tuple[Direction, bool]]:
+        """Iterates over all directions if it is not solid"""
+        if self.is_solid():
+            return
+        yield (Direction.NORTH, self.north)
+        yield (Direction.EAST, self.east)
+        yield (Direction.SOUTH, self.south)
+        yield (Direction.WEST, self.west)
 
     @override
     def __eq__(self, other: object) -> bool:
