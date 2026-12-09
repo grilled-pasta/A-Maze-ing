@@ -49,23 +49,35 @@ class MazeValidator:
         """The structure ensures full connectivity and no isolated cells
         (except the ’42’ pattern, see below)."""
 
-        visited = [
-            [False for _ in range(maze.grid.get_width())]
-            for _ in range(maze.grid.get_height())
-        ]
+        visited = set[Vector2]()
 
         # mark the 42 as visited
         for pos, cell in maze.grid:
             if cell.is_solid():
-                visited[pos.y][pos.x] = True
+                visited.add(pos)
 
-        # TODO: crawl everything...
+        # crawl all position with dfs
+        def visit(pos: Vector2) -> None:
+            visited.add(pos)
+            for next_pos in MazeValidator.__reacheable_neighbors(maze, pos):
+                if next_pos not in visited:
+                    visited.add(pos)
+                    visit(next_pos)
 
-        # check it
-        for y in range(maze.grid.get_height()):
-            for x in range(maze.grid.get_width()):
-                if visited[y][x] == False:
-                    raise ValidationException("not fully connected")
+        visit(maze.entry)
+
+        # check that everything was visited
+        if len(visited) != maze.grid.get_width() * maze.grid.get_height():
+            raise ValidationException("not fully connected")
+
+    @staticmethod
+    def __reacheable_neighbors(maze: Maze, pos: Vector2) -> list[Vector2]:
+        out = list[Vector2]()
+        for dir in Direction:
+            n = maze.grid.neighbor(pos, dir.as_vector())
+            if n != None and not n.is_solid():
+                out.append(pos + dir.as_vector())
+        return out
 
     @staticmethod
     def external_borders(maze: Maze) -> None:
