@@ -9,4 +9,4 @@ ascii:
 
 .PHONY: TEST
 test:
-	uv run python -m unittest discover --pattern "*_test.py" --catch
+	uv run -m unittest discover --catch --buffer
