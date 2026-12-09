@@ -29,7 +29,8 @@ class Grid:
 
     @classmethod
     def from_pixels_str(cls, pixels_str: str) -> Self:
-        lines = pixels_str.splitlines()
+        # allow empty lines
+        lines = [line for line in pixels_str.splitlines() if line != ""]
         height = (len(lines) - 1) // 2
         width = (len(lines[0]) - 1) // 2
         grid = cls.from_size(width, height)
@@ -51,6 +52,12 @@ class Grid:
                     grid.get_cell(pos).set_direction(Direction.SOUTH, True)
 
         return grid
+
+    @classmethod
+    def from_pixels_file(cls, filename: str) -> Grid:
+        with open(filename, "r") as file:
+            pixels_str = file.read()
+            return cls.from_pixels_str(pixels_str)
 
     def get_width(self) -> int:
         return self._width

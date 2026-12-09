@@ -2,12 +2,17 @@ import unittest
 
 from config import Config
 from direction import Direction
+from grid import Grid
 from maze import Maze
 from validator import MazeValidator, ValidationException
 from vector2 import Vector2
 
 
 class TestValidator(unittest.TestCase):
+    def test_validator_open_areas(self) -> None:
+        maze = Maze.from_pixels_file("tests/maps/3x3_area.txt")
+        self.assertRaises(ValidationException, MazeValidator.open_areas, maze)
+
     pass
     # def test_validator_external_borders_error(self) -> None:
     #     grid = MazeGeneratorBordered().generate_grid(

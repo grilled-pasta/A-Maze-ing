@@ -21,9 +21,11 @@ class Maze:
         self.solution = [] if solution == None else solution
 
     @classmethod
-    def from_pixels_str(cls, pixels_str: str) -> "Maze":
+    def from_pixels_str(cls, pixels_str: str) -> Maze:
         grid = Grid.from_pixels_str(pixels_str)
-        lines = pixels_str.splitlines()
+
+        # allow empty lines
+        lines = [line for line in pixels_str.splitlines() if line != ""]
         height = (len(lines) - 1) // 2
         width = (len(lines[0]) - 1) // 2
 

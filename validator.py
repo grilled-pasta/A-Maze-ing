@@ -128,7 +128,7 @@ class MazeValidator:
                     dir.rotate(-1)
                 ):
                     break
-            raise ValidationException(f"Not a 3x3: {pos}")
+                raise ValidationException(f"Not a 3x3: center {pos}")
 
     @staticmethod
     def visible_42(maze: Maze) -> None:

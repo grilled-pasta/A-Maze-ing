@@ -112,6 +112,12 @@ class TestGridToString(unittest.TestCase):
 
         self.assertEqual(str(grid), "xxxxx\nx   x\nx   x\nx   x\nxxxxx\n")
 
+    def test_grid_pixels_roundtrip(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/squigly.txt")
+        loaded = Grid.from_pixels_str(str(grid))
+
+        self.assertEqual(grid, loaded)
+
 
 if __name__ == "__main__":
     unittest.main()
