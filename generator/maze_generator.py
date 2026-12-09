@@ -14,6 +14,33 @@ class GeneratorConfig:
         pass
 
 
+stencil = """
+o   ooo
+o     o
+ooo ooo
+  o o  
+  o ooo"""
+stencil_size = Vector2(7, 5)
+# how much extra space is needed
+stencil_buffer = Vector2(5, 5)
+
+
+# FIXME: what if the start is at the same position as the solid wall?
+def apply_42(grid: Grid) -> None:
+    grid_size = grid.get_size_vector()
+    if grid_size < stencil_size + stencil_buffer:
+        return
+    start_x = (grid_size.x - stencil_size.x) // 2
+    start_y = (grid_size.y - stencil_size.y) // 2
+    start_pos = Vector2(start_x, start_y)
+    for y, row in enumerate(stencil[1:].split("\n")):
+        for x, value in enumerate(row):
+            if value == "o":
+                grid.get_cell(start_pos + Vector2(x, y)).set_to_solid()
+
+    # for char in stencil[1:]:
+
+
 class MazeGenerator(ABC):
     def __init__(
         self,
@@ -26,6 +53,7 @@ class MazeGenerator(ABC):
         self._entry = entry
         self._exit = exit
         self._grid = Grid.from_size(size.x, size.y, Cell())
+        apply_42(self._grid)
         self._random = random.Random(seed)
 
     @classmethod
