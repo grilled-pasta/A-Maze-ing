@@ -35,12 +35,12 @@ class TestValidator(unittest.TestCase):
 
     def test_validator_valid_connectivity(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/squigly.txt")
-        GridValidator.full_connectivity(grid)
+        GridValidator.connectivity(grid)
 
     def test_validator_invalid_connectivity(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/invalid_connectivity.txt")
         self.assertRaises(
-            ValidationException, GridValidator.full_connectivity, grid
+            ValidationException, GridValidator.connectivity, grid
         )
 
     def test_validator_detects_open_areas0(self) -> None:

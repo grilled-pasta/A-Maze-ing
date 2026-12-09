@@ -15,7 +15,7 @@ class GridValidator:
         """Validates the grid completely"""
         GridValidator.external_borders(grid)
         GridValidator.coherency(grid)
-        GridValidator.full_connectivity(grid)
+        GridValidator.connectivity(grid)
         GridValidator.open_areas(grid)
         GridValidator.visible_42(grid)
         if perfect:
@@ -26,7 +26,7 @@ class GridValidator:
             GridValidator.non_perfect_no_dead_ends(grid)
 
     @staticmethod
-    def full_connectivity(grid: Grid) -> None:
+    def connectivity(grid: Grid) -> None:
         """The structure ensures full connectivity and no isolated cells
         (except the ’42’ pattern, see below)."""
 
