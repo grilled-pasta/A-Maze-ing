@@ -74,7 +74,7 @@ class MazeValidator:
     def __reacheable_neighbors(maze: Maze, pos: Vector2) -> list[Vector2]:
         out = list[Vector2]()
         for dir in Direction:
-            n = maze.grid.neighbor(pos, dir.value)
+            n = maze.grid.get_neighbor(pos, dir)
             if n != None and not n.is_solid():
                 out.append(pos + dir.value)
         return out

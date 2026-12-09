@@ -26,7 +26,7 @@ class MazeGeneratorDfs(MazeGenerator):
     def __reacheable(self, pos: Vector2) -> list[Direction]:
         out = list[Direction]()
         for dir in Direction:
-            n = self._grid.neighbor(pos, dir.value)
+            n = self._grid.get_neighbor(pos, dir)
             if n != None and not n.is_solid():
                 out.append(dir)
 

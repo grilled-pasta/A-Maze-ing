@@ -1,7 +1,6 @@
 import unittest
 
 from cell import Cell
-from config import Config
 from direction import Direction
 from grid import Grid
 from vector2 import Vector2
@@ -37,18 +36,18 @@ class TestGridToString(unittest.TestCase):
         grid = test_grid()
         self.assertEqual(
             top_left,
-            grid.neighbor(Vector2(1, 0), Direction.WEST.value),
+            grid.get_neighbor(Vector2(1, 0), Direction.WEST),
         )
         self.assertEqual(
-            None, grid.neighbor(Vector2(0, 0), Direction.WEST.value)
+            None, grid.get_neighbor(Vector2(0, 0), Direction.WEST)
         )
 
         self.assertEqual(
             bottom_right,
-            grid.neighbor(Vector2(1, 0), Direction.SOUTH.value),
+            grid.get_neighbor(Vector2(1, 0), Direction.SOUTH),
         )
         self.assertEqual(
-            None, grid.neighbor(Vector2(1, 1), Direction.SOUTH.value)
+            None, grid.get_neighbor(Vector2(1, 1), Direction.SOUTH)
         )
 
     def test_iterator(self) -> None:

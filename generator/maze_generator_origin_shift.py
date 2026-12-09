@@ -37,7 +37,7 @@ class MazeGeneratorOriginShift(MazeGenerator):
             # go to a random valid direction
             while True:
                 direction = Direction.random(self._random)
-                n = self._grid.neighbor(origin, direction.value)
+                n = self._grid.get_neighbor(origin, direction)
                 if n != None and not n.is_solid():
                     break
 
