@@ -13,21 +13,25 @@ class Cell:
         east: bool = False,
         south: bool = False,
         west: bool = False,
+        solid: bool = False,
     ) -> None:
         self.north = north
         self.east = east
         self.south = south
         self.west = west
+        self.solid = solid
 
-    def copy(self) -> "Cell":
+    def copy(self) -> Cell:
         """Returns a copy of the cell"""
         return Cell(self.north, self.east, self.south, self.west)
 
     @classmethod
-    def letter(cls) -> "Cell":
-        return cls(True, True, True, True)
+    def create_solid(cls) -> Cell:
+        return cls(True, True, True, True, True)
 
     def has_direction(self, dir: Direction) -> bool:
+        if self.solid:
+            return False
         match dir:
             case Direction.NORTH:
                 return self.north
@@ -39,6 +43,8 @@ class Cell:
                 return self.west
 
     def set_direction(self, dir: Direction, value: bool) -> None:
+        if self.solid:
+            raise Exception("Cannot set direction on a solid cell")
         match dir:
             case Direction.NORTH:
                 self.north = value
@@ -49,14 +55,19 @@ class Cell:
             case Direction.WEST:
                 self.west = value
 
-    def set_to_42_letter(self) -> None:
+    def set_to_solid(self) -> None:
         self.north = True
         self.east = True
         self.south = True
         self.west = True
+        self.solid = True
 
-    def is_letter(self) -> bool:
-        return self.north and self.east and self.south and self.west
+    def is_solid(self) -> bool:
+        if not self.solid:
+            return False
+        if not self.north or not self.east or not self.south or not self.west:
+            raise Exception("Invalid cell: not fully solid")
+        return True
 
     @override
     def __eq__(self, other: object) -> bool:
@@ -71,8 +82,8 @@ class Cell:
 
     @override
     def __str__(self) -> str:
-        if self.is_letter():
-            return "LLLL"
+        if self.is_solid():
+            return "####"
         out: list[str] = ["-", "-", "-", "-"]
         if self.north:
             out[0] = "N"

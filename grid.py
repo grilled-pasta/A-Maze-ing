@@ -119,6 +119,8 @@ class Grid:
         ]
 
         for pos, cell in self:
+            if cell.is_solid():
+                pixels[pos.y * 2 + 1][pos.x * 2 + 1] = PixelChars.SOLID
             if cell.north:
                 pixels[pos.y * 2][pos.x * 2 + 0] = PixelChars.WALL
                 pixels[pos.y * 2][pos.x * 2 + 1] = PixelChars.WALL
@@ -135,8 +137,6 @@ class Grid:
                 pixels[pos.y * 2 + 0][pos.x * 2 + 2] = PixelChars.WALL
                 pixels[pos.y * 2 + 1][pos.x * 2 + 2] = PixelChars.WALL
                 pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
-            if cell.is_letter():
-                pixels[pos.y * 2 + 1][pos.x * 2 + 1] = PixelChars.LETTER
 
         return pixels
 

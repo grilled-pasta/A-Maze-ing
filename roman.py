@@ -41,11 +41,13 @@ def fuzz_many(
             maze = Maze(grid, entry, exit)
             try:
                 validator.all(maze, True)
+                print(f"Validation passed: {cls.__name__}, seed = {seed}")
             except Exception as e:
                 print(
                     f"Validation failure: {cls.__name__}, "
                     f"seed = {seed}, error = {e}"
                 )
+            finally:
                 print(maze)
 
 

@@ -56,7 +56,7 @@ class MazeValidator:
 
         # mark the 42 as visited
         for pos, cell in maze.grid:
-            if cell.is_letter():
+            if cell.is_solid():
                 visited[pos.y][pos.x] = True
 
         # TODO: crawl everything...

@@ -6,4 +6,4 @@ class PixelChars(Enum):
     EMPTY = " "
     ENTRY = "S"
     EXIT = "E"
-    LETTER = "o"
+    SOLID = "o"
