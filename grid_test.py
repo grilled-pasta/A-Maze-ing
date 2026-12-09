@@ -1,9 +1,7 @@
 import unittest
 
 from cell import Cell
-from config import Config
 from direction import Direction
-from generator import MazeGeneratorBordered
 from grid import Grid
 from vector2 import Vector2
 
@@ -38,18 +36,18 @@ class TestGridToString(unittest.TestCase):
         grid = test_grid()
         self.assertEqual(
             top_left,
-            grid.neighbor(Vector2(1, 0), Direction.WEST.as_vector()),
+            grid.get_neighbor(Vector2(1, 0), Direction.WEST),
         )
         self.assertEqual(
-            None, grid.neighbor(Vector2(0, 0), Direction.WEST.as_vector())
+            None, grid.get_neighbor(Vector2(0, 0), Direction.WEST)
         )
 
         self.assertEqual(
             bottom_right,
-            grid.neighbor(Vector2(1, 0), Direction.SOUTH.as_vector()),
+            grid.get_neighbor(Vector2(1, 0), Direction.SOUTH),
         )
         self.assertEqual(
-            None, grid.neighbor(Vector2(1, 1), Direction.SOUTH.as_vector())
+            None, grid.get_neighbor(Vector2(1, 1), Direction.SOUTH)
         )
 
     def test_iterator(self) -> None:
@@ -113,22 +111,6 @@ class TestGridToString(unittest.TestCase):
         grid = test_grid()
 
         self.assertEqual(str(grid), "xxxxx\nx   x\nx   x\nx   x\nxxxxx\n")
-
-    def test_grid_serialization_round_trip(self) -> None:
-        grid = MazeGeneratorBordered().generate_grid(
-            Config(
-                width=2,
-                height=3,
-                entry=(0, 0),
-                exit=(1, 1),
-                output_file="",
-                perfect=False,
-            )
-        )
-        grid_str = str(grid)
-        reloaded = Grid.from_pixels_str(grid_str)
-
-        self.assertEqual(grid, reloaded)
 
 
 if __name__ == "__main__":

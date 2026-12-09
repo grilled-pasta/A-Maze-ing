@@ -29,7 +29,7 @@ class MazeValidator:
     @staticmethod
     def entry_exit_position(maze: Maze) -> None:
         """Entry and exit exist and are different, inside the maze bounds."""
-        if maze.entry == maze.entry:
+        if maze.entry == maze.exit:
             raise ValidationException("same entry and exit")
 
         def check_bounds(vec: Vector2, name: str) -> None:
@@ -49,23 +49,35 @@ class MazeValidator:
         """The structure ensures full connectivity and no isolated cells
         (except the ’42’ pattern, see below)."""
 
-        visited = [
-            [False for _ in range(maze.grid.get_width())]
-            for _ in range(maze.grid.get_height())
-        ]
+        visited = set[Vector2]()
 
         # mark the 42 as visited
         for pos, cell in maze.grid:
-            if cell.is_letter():
-                visited[pos.y][pos.x] = True
+            if cell.is_solid():
+                visited.add(pos)
 
-        # TODO: crawl everything...
+        # crawl all position with dfs
+        def visit(pos: Vector2) -> None:
+            visited.add(pos)
+            for next_pos in MazeValidator.__reacheable_neighbors(maze, pos):
+                if next_pos not in visited:
+                    visited.add(pos)
+                    visit(next_pos)
 
-        # check it
-        for y in range(maze.grid.get_height()):
-            for x in range(maze.grid.get_width()):
-                if visited[y][x] == False:
-                    raise ValidationException("not fully connected")
+        visit(maze.entry)
+
+        # check that everything was visited
+        if len(visited) != maze.grid.get_width() * maze.grid.get_height():
+            raise ValidationException("not fully connected")
+
+    @staticmethod
+    def __reacheable_neighbors(maze: Maze, pos: Vector2) -> list[Vector2]:
+        out = list[Vector2]()
+        for dir in Direction:
+            n = maze.grid.get_neighbor(pos, dir)
+            if n != None and not n.is_solid():
+                out.append(pos + dir.value)
+        return out
 
     @staticmethod
     def external_borders(maze: Maze) -> None:
@@ -93,49 +105,30 @@ class MazeValidator:
         """each neighbouring cell must have the same wall if any."""
         grid = maze.grid
         for pos, cell in grid:
-            if (
-                cell.north
-                and (n := grid.neighbor(pos, Direction.NORTH.as_vector()))
-                is not None
-                and not n.south
-            ):
-                raise ValidationException(
-                    f"invalid north to south border: {pos}"
-                )
-            if (
-                cell.east
-                and (n := grid.neighbor(pos, Direction.EAST.as_vector()))
-                is not None
-                and not n.west
-            ):
-                raise ValidationException(
-                    f"invalid east to west border: {pos}"
-                )
-            if (
-                cell.south
-                and (n := grid.neighbor(pos, Direction.SOUTH.as_vector()))
-                is not None
-                and not n.north
-            ):
-                raise ValidationException(
-                    f"invalid south to north border: {pos}"
-                )
-            if (
-                cell.west
-                and (n := grid.neighbor(pos, Direction.WEST.as_vector()))
-                is not None
-                and not n.east
-            ):
-                raise ValidationException(
-                    f"invalid west to east border: {pos}"
-                )
+            for dir, has_wall in cell.directions():
+                n = grid.get_neighbor(pos, dir)
+                if has_wall and n is not None and not n.has_direction(-dir):
+                    raise ValidationException(
+                        f"invalid {dir} to {-dir} border: {pos}, cell {cell}, "
+                        f"neighbor {n}"
+                    )
 
     @staticmethod
     def open_areas(maze: Maze) -> None:
         """The maze can't have large open areas. 2x3 or 3x2 is fine, but never
         3x3"""
-        # TODO
-        pass
+        for pos, cell in maze.grid:
+            for dir, has_wall in cell.directions():
+                # any wall at the center is not 3x3
+                if has_wall:
+                    break
+                n = maze.grid.get_neighbor_must(pos, dir)
+                # any neighbor walls make it not 3x3
+                if n.has_direction(dir.rotate(1)) or n.has_direction(
+                    dir.rotate(-1)
+                ):
+                    break
+            raise ValidationException(f"Not a 3x3: {pos}")
 
     @staticmethod
     def visible_42(maze: Maze) -> None:

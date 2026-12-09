@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from io import StringIO
 from typing import Self, override
+from warnings import deprecated
 
 from cell import Cell
 from constants import PixelChars
@@ -79,6 +80,7 @@ class Grid:
         for y in range(self._height):
             yield Vector2(real_x, y), self.get_cell(Vector2(real_x, y))
 
+    @deprecated("Depricated. Use get_neighbor instead")
     def neighbor(self, position: Vector2, direction: Vector2) -> Cell | None:
         """Returns reference to an item at a given position in a given
         direction. Returns None when out of bounds"""
@@ -86,6 +88,26 @@ class Grid:
         if Vector2.zero() <= dest < self.get_size_vector():
             return self.get_cell(dest)
         return None
+
+    def get_neighbor(
+        self, position: Vector2, direction: Direction
+    ) -> Cell | None:
+        """Returns reference to an item at a given position in a given
+        direction. Returns None when out of bounds"""
+        dest = position + direction.value
+        if Vector2.zero() <= dest < self.get_size_vector():
+            return self.get_cell(dest)
+        return None
+
+    def get_neighbor_must(
+        self, position: Vector2, direction: Direction
+    ) -> Cell:
+        """Returns reference to an item at a given position in a given
+        direction. Raises exception when out of bounds"""
+        dest = position + direction.value
+        if Vector2.zero() <= dest < self.get_size_vector():
+            return self.get_cell(dest)
+        raise Exception("neighbor out of bounds")
 
     def get_cell(self, coord: Vector2) -> Cell:
         """Get value at a given coordinate.
@@ -111,6 +133,8 @@ class Grid:
         ]
 
         for pos, cell in self:
+            if cell.is_solid():
+                pixels[pos.y * 2 + 1][pos.x * 2 + 1] = PixelChars.SOLID
             if cell.north:
                 pixels[pos.y * 2][pos.x * 2 + 0] = PixelChars.WALL
                 pixels[pos.y * 2][pos.x * 2 + 1] = PixelChars.WALL
@@ -127,8 +151,6 @@ class Grid:
                 pixels[pos.y * 2 + 0][pos.x * 2 + 2] = PixelChars.WALL
                 pixels[pos.y * 2 + 1][pos.x * 2 + 2] = PixelChars.WALL
                 pixels[pos.y * 2 + 2][pos.x * 2 + 2] = PixelChars.WALL
-            if cell.is_letter():
-                pixels[pos.y * 2 + 1][pos.x * 2 + 1] = PixelChars.LETTER
 
         return pixels
 
