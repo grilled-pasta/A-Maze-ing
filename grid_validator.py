@@ -120,8 +120,28 @@ class GridValidator:
     def perfect_one_path(grid: Grid) -> None:
         """The grid must contain exactly one path between the entry and the
         exit. And it must be a perfect grid: no loops at all"""
-        # TODO
-        pass
+        visited = set[Vector2]()
+
+        # crawl all reachable position with dfs
+        def visit(pos: Vector2, from_dir: Direction | None) -> None:
+            visited.add(pos)
+            cell = grid.get_cell(pos)
+            for dir, has_wall in cell.directions():
+                # do not check behind
+                if from_dir == -dir:
+                    continue
+                if has_wall:
+                    continue
+                next_pos = pos + dir.value
+                if next_pos in visited:
+                    raise ValidationException("loops detected")
+                visit(next_pos, dir)
+
+        # visit first non-solid cell
+        for pos, cell in grid:
+            if not cell.is_solid():
+                visit(pos, None)
+                break
 
     @staticmethod
     def non_perfect_open_corridors(grid: Grid) -> None:

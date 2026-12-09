@@ -54,6 +54,16 @@ class TestValidator(unittest.TestCase):
                 ValidationException, GridValidator.open_areas, grid
             )
 
+    def test_validator_valid_perfect_one_path(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/squigly.txt")
+        GridValidator.perfect_one_path(grid)
+
+    def test_validator_invalid_perfect_one_path(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/invalid_perfect_one_path.txt")
+        self.assertRaises(
+            ValidationException, GridValidator.perfect_one_path, grid
+        )
+
     # def test_validator_external_borders_error(self) -> None:
     #     grid = MazeGeneratorBordered().generate_grid(
     #         Config(
