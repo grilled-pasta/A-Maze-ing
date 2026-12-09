@@ -6,7 +6,7 @@
 #    By: rvolovoy <rvolovoy@student.codam.nl>                en                #
 #                                                             ⡠⢺⠀⡎⠉⡆           #
 #    Created: 2026/12/07 19:31:13 by rvolovoy                 ⠉⠹⠁⠣⠤⠃           #
-#    Updated: 2026/12/09 15:07:25 by rvolovoy                                  #
+#    Updated: 2026/12/09 18:01:15 by rvolovoy                                  #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,11 +33,11 @@ class MazeGeneratorBfs(MazeGenerator):
         while queue:
             pos = queue.popleft()
             for direction in self.__reacheable(pos):
-                next_pos = pos + direction.as_vector()
+                next_pos = pos + direction.value
                 if next_pos not in visited:
                     visited.add(next_pos)
                     # print(f"CONNECTING {pos}, {direction}:\n{self.maze}\n")
-                    self._connect_cells(pos, direction.as_vector())
+                    self._connect_cells(pos, direction.value)
                     queue.append(next_pos)
 
             # run for each of the directions the cell has which is inside the
@@ -46,7 +46,7 @@ class MazeGeneratorBfs(MazeGenerator):
     def __reacheable(self, pos: Vector2) -> list[Direction]:
         out = list[Direction]()
         for dir in Direction:
-            n = self._grid.neighbor(pos, dir.as_vector())
+            n = self._grid.neighbor(pos, dir.value)
             if n != None and not n.is_solid():
                 out.append(dir)
 

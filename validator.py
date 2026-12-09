@@ -74,9 +74,9 @@ class MazeValidator:
     def __reacheable_neighbors(maze: Maze, pos: Vector2) -> list[Vector2]:
         out = list[Vector2]()
         for dir in Direction:
-            n = maze.grid.neighbor(pos, dir.as_vector())
+            n = maze.grid.neighbor(pos, dir.value)
             if n != None and not n.is_solid():
-                out.append(pos + dir.as_vector())
+                out.append(pos + dir.value)
         return out
 
     @staticmethod
@@ -106,7 +106,7 @@ class MazeValidator:
         grid = maze.grid
         for pos, cell in grid:
             for dir, has_wall in cell.directions():
-                n = grid.neighbor(pos, dir.as_vector())
+                n = grid.neighbor(pos, dir.value)
                 if has_wall and n is not None and not n.has_direction(-dir):
                     raise ValidationException(
                         f"invalid {dir} to {-dir} border: {pos}, cell {cell}, "

@@ -31,14 +31,13 @@ class MazeGeneratorOriginShift(MazeGenerator):
         for _ in range(iterations):
             # shift the origin
             nodes[origin.y][origin.x] = direction
-            vector = direction.as_vector()
-            origin += vector
+            origin += direction.value
             nodes[origin.y][origin.x] = None
 
             # go to a random valid direction
             while True:
                 direction = Direction.random(self._random)
-                n = self._grid.neighbor(origin, direction.as_vector())
+                n = self._grid.neighbor(origin, direction.value)
                 if n != None and not n.is_solid():
                     break
 
@@ -53,9 +52,7 @@ class MazeGeneratorOriginShift(MazeGenerator):
                 direction = nodes[y][x]
                 if direction is not None:
                     pos = Vector2(x, y)
-                    neighbor = self._grid.get_neighbor_must(
-                        pos, direction.as_vector()
-                    )
+                    neighbor = self._grid.get_neighbor_must(pos, direction)
                     self._grid.set_cell_direction(pos, direction, False)
                     neighbor.set_direction(-direction, False)
 

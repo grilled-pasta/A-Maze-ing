@@ -39,29 +39,14 @@ class Vector2:
     def __ge__(self, other: Vector2) -> bool:
         return self.x >= other.x and self.y >= other.y
 
-    def __add__(self, other: Vector2 | Direction) -> Vector2:
-        if type(other) is Vector2:
-            return Vector2(self.x + other.x, self.y + other.y)
-        if type(other) is Direction:
-            other = other.as_vector()
-            return Vector2(self.x + other.x, self.y + other.y)
-        return NotImplemented
+    def __add__(self, other: Vector2) -> Vector2:
+        return Vector2(self.x + other.x, self.y + other.y)
 
-    def __sub__(self, other: Vector2 | Direction) -> Vector2:
-        if type(other) is Vector2:
-            return Vector2(self.x - other.x, self.y - other.y)
-        if type(other) is Direction:
-            other = other.as_vector()
-            return Vector2(self.x - other.x, self.y - other.y)
-        return NotImplemented
+    def __sub__(self, other: Vector2) -> Vector2:
+        return Vector2(self.x - other.x, self.y - other.y)
 
     def __neg__(self) -> Vector2:
         return Vector2(-self.x, -self.y)
 
     def __hash__(self) -> int:
         return hash((self.x, self.y))
-
-
-# This is here to avoid cyclical depenedencies
-# Do not move :)
-from direction import Direction

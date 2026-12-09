@@ -15,10 +15,10 @@ class MazeGeneratorDfs(MazeGenerator):
         def visit_random(pos: Vector2) -> None:
             visited.add(pos)
             for direction in self.__reacheable(pos):
-                next_pos = pos + direction.as_vector()
+                next_pos = pos + direction.value
                 if next_pos not in visited:
                     # print(f"CONNECTING {pos}, {direction}:\n{self._grid}\n")
-                    self._connect_cells(pos, direction.as_vector())
+                    self._connect_cells(pos, direction)
                     visit_random(next_pos)
 
         visit_random(self._entry)
@@ -26,7 +26,7 @@ class MazeGeneratorDfs(MazeGenerator):
     def __reacheable(self, pos: Vector2) -> list[Direction]:
         out = list[Direction]()
         for dir in Direction:
-            n = self._grid.neighbor(pos, dir.as_vector())
+            n = self._grid.neighbor(pos, dir.value)
             if n != None and not n.is_solid():
                 out.append(dir)
 

@@ -92,17 +92,13 @@ class MazeGenerator(ABC):
             cell.south = True
             cell.west = True
 
-    def _connect_cells(self, pos: Vector2, dir_vec: Vector2) -> None:
+    def _connect_cells(self, pos: Vector2, dir: Direction) -> None:
         """connects the cells by breaking the walls"""
         # break the wall on this cell
-        self._grid.get_cell(pos).set_direction(
-            Direction.from_vector(dir_vec), False
-        )
+        self._grid.get_cell(pos).set_direction(dir, False)
 
         # break the wall on the next cell
-        self._grid.get_neighbor_must(pos, dir_vec).set_direction(
-            Direction.from_vector(-dir_vec), False
-        )
+        self._grid.get_neighbor_must(pos, dir).set_direction(-dir, False)
 
     def generate(self) -> Grid:
         self._generate()

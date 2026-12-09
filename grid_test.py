@@ -37,18 +37,18 @@ class TestGridToString(unittest.TestCase):
         grid = test_grid()
         self.assertEqual(
             top_left,
-            grid.neighbor(Vector2(1, 0), Direction.WEST.as_vector()),
+            grid.neighbor(Vector2(1, 0), Direction.WEST.value),
         )
         self.assertEqual(
-            None, grid.neighbor(Vector2(0, 0), Direction.WEST.as_vector())
+            None, grid.neighbor(Vector2(0, 0), Direction.WEST.value)
         )
 
         self.assertEqual(
             bottom_right,
-            grid.neighbor(Vector2(1, 0), Direction.SOUTH.as_vector()),
+            grid.neighbor(Vector2(1, 0), Direction.SOUTH.value),
         )
         self.assertEqual(
-            None, grid.neighbor(Vector2(1, 1), Direction.SOUTH.as_vector())
+            None, grid.neighbor(Vector2(1, 1), Direction.SOUTH.value)
         )
 
     def test_iterator(self) -> None:

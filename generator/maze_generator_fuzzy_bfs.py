@@ -6,7 +6,7 @@
 #    By: rvolovoy <rvolovoy@student.codam.nl>                en                #
 #                                                             ⡠⢺⠀⡎⠉⡆           #
 #    Created: 2026/12/07 19:31:13 by rvolovoy                 ⠉⠹⠁⠣⠤⠃           #
-#    Updated: 2026/12/09 15:08:01 by rvolovoy                                  #
+#    Updated: 2026/12/09 18:05:47 by rvolovoy                                  #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,23 +40,23 @@ class MazeGeneratorFuzzyBfs(MazeGenerator):
         while queue:
             pos = queue.popleft()
             for direction in self.__reacheable(pos):
-                next_pos = pos + direction.as_vector()
+                next_pos = pos + direction.value
                 if next_pos in missing:
                     missing.remove(next_pos)
                     # print(f"CONNECTING {pos}, {direction}:\n{self.maze}\n")
-                    self._connect_cells(pos, direction.as_vector())
+                    self._connect_cells(pos, direction)
                     queue.append(next_pos)
 
     def _break_one(self, pos: Vector2) -> None:
         for direction in self.__reacheable(pos):
             if self._grid.get_cell(pos).has_direction(direction):
-                self._connect_cells(pos, direction.as_vector())
+                self._connect_cells(pos, direction)
                 return
 
     def __reacheable(self, pos: Vector2) -> list[Direction]:
         out = list[Direction]()
         for dir in Direction:
-            n = self._grid.neighbor(pos, dir.as_vector())
+            n = self._grid.neighbor(pos, dir.value)
             if n != None and not n.is_solid():
                 out.append(dir)
 
