@@ -1,3 +1,6 @@
+from collections.abc import Generator
+
+
 class Vector2:
     """Vector that represents positions or directions on the grid.
     x value grows left to right.
@@ -50,3 +53,9 @@ class Vector2:
 
     def __hash__(self) -> int:
         return hash((self.x, self.y))
+
+    def size_iterator(self) -> Generator[Vector2]:
+        """Iterates Vector by height(y) and width(x)"""
+        for y in range(self.y):
+            for x in range(self.x):
+                yield Vector2(x, y)
