@@ -43,17 +43,16 @@ class TestValidator(unittest.TestCase):
             ValidationException, GridValidator.connectivity, grid
         )
 
-    def test_validator_detects_open_areas0(self) -> None:
-        grid = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
-        self.assertRaises(ValidationException, GridValidator.open_areas, grid)
-
-    def test_validator_detects_open_areas1(self) -> None:
-        grid = Grid.from_pixels_file("tests/maps/3x3_area_1.txt")
-        self.assertRaises(ValidationException, GridValidator.open_areas, grid)
-
-    def test_validator_detects_no_open_areas(self) -> None:
+    def test_validator_valid_open_areas(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/squigly.txt")
         GridValidator.open_areas(grid)
+
+    def test_validator_invalid_open_areas0(self) -> None:
+        for map in ["tests/maps/3x3_area_0.txt", "tests/maps/3x3_area_1.txt"]:
+            grid = Grid.from_pixels_file(map)
+            self.assertRaises(
+                ValidationException, GridValidator.open_areas, grid
+            )
 
     # def test_validator_external_borders_error(self) -> None:
     #     grid = MazeGeneratorBordered().generate_grid(
