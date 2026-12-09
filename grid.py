@@ -80,15 +80,6 @@ class Grid:
         for y in range(self._height):
             yield Vector2(real_x, y), self.get_cell(Vector2(real_x, y))
 
-    @deprecated("Depricated. Use get_neighbor instead")
-    def neighbor(self, position: Vector2, direction: Vector2) -> Cell | None:
-        """Returns reference to an item at a given position in a given
-        direction. Returns None when out of bounds"""
-        dest = position + direction
-        if Vector2.zero() <= dest < self.get_size_vector():
-            return self.get_cell(dest)
-        return None
-
     def get_neighbor(
         self, position: Vector2, direction: Direction
     ) -> Cell | None:
