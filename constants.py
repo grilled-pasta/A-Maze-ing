@@ -7,3 +7,4 @@ class PixelChars(Enum):
     ENTRY = "S"
     EXIT = "E"
     SOLID = "o"
+    SOLUTION = "."

@@ -7,22 +7,26 @@ from generator import (
 )
 from maze import Maze
 from grid_validator import GridValidator
+from solver.solver import Solver
+from solver.solver_dfs import SolverDfs
 from vector2 import Vector2
 
 
-def generate_and_print(
-    cls: type[MazeGenerator],
+def generate_solve_and_print(
+    generator_cls: type[MazeGenerator],
+    solver_cls: type[Solver],
     size: Vector2,
     entry: Vector2,
     exit: Vector2,
     seed: int = 0,
 ) -> None:
-    generator = cls(size, entry, exit, seed)
+    generator = generator_cls(size, entry, exit, seed)
     grid = generator.generate()
-
     maze = Maze(grid, entry, exit)
+    solver = solver_cls(maze)
+    solver.solve()
 
-    print(f"{cls.__name__}\n{maze}")
+    print(f"{generator_cls.__name__}\n{maze}")
 
 
 def fuzz_many(
@@ -75,6 +79,12 @@ def main() -> None:
     fuzz_many(
         [MazeGeneratorDfs, MazeGeneratorOriginShift], size, entry, exit, 1
     )
+
+    generate_solve_and_print(MazeGeneratorDfs, SolverDfs, size, entry, exit, 0)
+
+    print("LOAD FROM DISK")
+    maze = Maze.from_pixels_file("maps/map_01.txt")
+    print(maze)
 
 
 if __name__ == "__main__":
