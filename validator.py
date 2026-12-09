@@ -106,13 +106,11 @@ class MazeValidator:
         grid = maze.grid
         for pos, cell in grid:
             for dir, has_wall in cell.directions():
-                if (
-                    has_wall
-                    and (n := grid.neighbor(pos, dir.as_vector())) is not None
-                    and not n.has_direction(-dir)
-                ):
+                n = grid.neighbor(pos, dir.as_vector())
+                if has_wall and n is not None and not n.has_direction(-dir):
                     raise ValidationException(
-                        f"invalid {dir} to {-dir} border: {pos}"
+                        f"invalid {dir} to {-dir} border: {pos}, cell {cell}, "
+                        f"neighbor {n}"
                     )
 
     @staticmethod

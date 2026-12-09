@@ -31,8 +31,6 @@ class Cell:
         return cls(True, True, True, True, True)
 
     def has_direction(self, dir: Direction) -> bool:
-        if self.solid:
-            return False
         match dir:
             case Direction.NORTH:
                 return self.north
@@ -71,9 +69,7 @@ class Cell:
         return True
 
     def directions(self) -> Generator[tuple[Direction, bool]]:
-        """Iterates over all directions if it is not solid"""
-        if self.is_solid():
-            return
+        """Iterates over all directions"""
         yield (Direction.NORTH, self.north)
         yield (Direction.EAST, self.east)
         yield (Direction.SOUTH, self.south)
