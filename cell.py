@@ -73,6 +73,8 @@ class Cell:
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Cell):
             return NotImplemented
+        if self.is_solid() == other.is_solid():
+            return True
         return (
             self.north == other.north
             and self.east == other.east
