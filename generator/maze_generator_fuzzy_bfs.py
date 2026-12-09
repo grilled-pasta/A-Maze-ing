@@ -1,12 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                                              #
-#    maze_generator_multi_bfs.py                         ⠊⢉⠆                   #
+#    maze_generator_fuzzy_bfs.py                         ⠊⢉⠆                   #
 #                                                        ⠴⠥⠄                   #
 #    By: rvolovoy <rvolovoy@student.codam.nl>                en                #
 #                                                             ⡠⢺⠀⡎⠉⡆           #
 #    Created: 2026/12/07 19:31:13 by rvolovoy                 ⠉⠹⠁⠣⠤⠃           #
-#    Updated: 2026/12/07 21:08:38 by rvolovoy                                  #
+#    Updated: 2026/12/09 15:08:01 by rvolovoy                                  #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,7 +56,8 @@ class MazeGeneratorFuzzyBfs(MazeGenerator):
     def __reacheable(self, pos: Vector2) -> list[Direction]:
         out = list[Direction]()
         for dir in Direction:
-            if self._grid.neighbor(pos, dir.as_vector()) != None:
+            n = self._grid.neighbor(pos, dir.as_vector())
+            if n != None and not n.is_solid():
                 out.append(dir)
 
         self._random.shuffle(out)

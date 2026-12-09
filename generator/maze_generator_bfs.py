@@ -6,7 +6,7 @@
 #    By: rvolovoy <rvolovoy@student.codam.nl>                en                #
 #                                                             ⡠⢺⠀⡎⠉⡆           #
 #    Created: 2026/12/07 19:31:13 by rvolovoy                 ⠉⠹⠁⠣⠤⠃           #
-#    Updated: 2026/12/07 20:21:21 by rvolovoy                                  #
+#    Updated: 2026/12/09 15:07:25 by rvolovoy                                  #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,10 +46,9 @@ class MazeGeneratorBfs(MazeGenerator):
     def __reacheable(self, pos: Vector2) -> list[Direction]:
         out = list[Direction]()
         for dir in Direction:
-            if self._grid.neighbor(pos, dir.as_vector()) != None:
+            n = self._grid.neighbor(pos, dir.as_vector())
+            if n != None and not n.is_solid():
                 out.append(dir)
 
         self._random.shuffle(out)
-        # if len(out) > 2:
-        #     out.pop()
         return out
