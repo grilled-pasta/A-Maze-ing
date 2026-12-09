@@ -91,7 +91,7 @@ class GridValidator:
         for pos, cell in grid:
             for dir, has_wall in cell.directions():
                 n = grid.get_neighbor(pos, dir)
-                if has_wall and n is not None and not n.has_direction(-dir):
+                if has_wall and n is not None and not n.has_wall(-dir):
                     raise ValidationException(
                         f"invalid {dir} to {-dir} border: {pos}, cell {cell}, "
                         f"neighbor {n}"
@@ -110,8 +110,8 @@ class GridValidator:
                     break
                 n = grid.get_neighbor_must(pos, dir)
                 # no neighbor adjacent walls make it 3x3
-                found_walls += n.has_direction(dir.rotate(1))
-                found_walls += n.has_direction(dir.rotate(-1))
+                found_walls += n.has_wall(dir.rotate(1))
+                found_walls += n.has_wall(dir.rotate(-1))
             if found_walls == 0:
                 raise ValidationException(f"Not a 3x3: center {pos}")
 

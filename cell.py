@@ -30,7 +30,7 @@ class Cell:
     def create_solid(cls) -> Cell:
         return cls(True, True, True, True, True)
 
-    def has_direction(self, dir: Direction) -> bool:
+    def has_wall(self, dir: Direction) -> bool:
         match dir:
             case Direction.NORTH:
                 return self.north
@@ -41,7 +41,7 @@ class Cell:
             case Direction.WEST:
                 return self.west
 
-    def set_direction(self, dir: Direction, value: bool) -> None:
+    def set_wall(self, dir: Direction, value: bool) -> None:
         if self.solid:
             raise Exception("Cannot set direction on a solid cell")
         match dir:

@@ -15,7 +15,7 @@ class TestValidator(unittest.TestCase):
 
     def test_validator_invalid_borders(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
-        grid.get_cell(Vector2(1, 0)).set_direction(Direction.NORTH, False)
+        grid.get_cell(Vector2(1, 0)).set_wall(Direction.NORTH, False)
         self.assertRaises(
             ValidationException, GridValidator.external_borders, grid
         )

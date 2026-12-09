@@ -1,7 +1,6 @@
 from collections.abc import Iterator
 from io import StringIO
 from typing import Self, override
-from warnings import deprecated
 
 from cell import Cell
 from constants import PixelChars
@@ -41,15 +40,15 @@ class Grid:
                 pos = Vector2(x, y)
                 # top row
                 if lines[y * 2][x * 2 + 1] == wall_char:
-                    grid.get_cell(pos).set_direction(Direction.NORTH, True)
+                    grid.get_cell(pos).set_wall(Direction.NORTH, True)
                 # middle row
                 if lines[y * 2 + 1][x * 2] == wall_char:
-                    grid.get_cell(pos).set_direction(Direction.WEST, True)
+                    grid.get_cell(pos).set_wall(Direction.WEST, True)
                 if lines[y * 2 + 1][x * 2 + 2] == wall_char:
-                    grid.get_cell(pos).set_direction(Direction.EAST, True)
+                    grid.get_cell(pos).set_wall(Direction.EAST, True)
                 # bottom row
                 if lines[y * 2 + 2][x * 2 + 1] == wall_char:
-                    grid.get_cell(pos).set_direction(Direction.SOUTH, True)
+                    grid.get_cell(pos).set_wall(Direction.SOUTH, True)
 
         return grid
 
@@ -121,7 +120,7 @@ class Grid:
         self, coord: Vector2, dir: Direction, value: bool
     ) -> None:
         """Sets a direction at the given coordinate."""
-        self.get_cell(coord).set_direction(dir, value)
+        self.get_cell(coord).set_wall(dir, value)
 
     def to_pixels(self) -> list[list[PixelChars]]:
         """Pixels used for debug rendering"""

@@ -6,7 +6,7 @@
 #    By: rvolovoy <rvolovoy@student.codam.nl>                en                #
 #                                                             ⡠⢺⠀⡎⠉⡆           #
 #    Created: 2026/12/07 19:31:13 by rvolovoy                 ⠉⠹⠁⠣⠤⠃           #
-#    Updated: 2026/12/09 18:10:15 by rvolovoy                                  #
+#    Updated: 2026/12/09 20:25:23 by rvolovoy                                  #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,7 +49,7 @@ class MazeGeneratorFuzzyBfs(MazeGenerator):
 
     def _break_one(self, pos: Vector2) -> None:
         for direction in self.__reacheable(pos):
-            if self._grid.get_cell(pos).has_direction(direction):
+            if self._grid.get_cell(pos).has_wall(direction):
                 self._connect_cells(pos, direction)
                 return
 
