@@ -73,7 +73,9 @@ def main() -> None:
     # )
     # generate_and_print(MazeGeneratorOriginShift, size, entry, exit)
 
-    fuzz_many([MazeGeneratorDfs], size, entry, exit, 1)
+    fuzz_many(
+        [MazeGeneratorDfs, MazeGeneratorOriginShift], size, entry, exit, 1
+    )
 
 
 if __name__ == "__main__":

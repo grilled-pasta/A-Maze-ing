@@ -2,6 +2,7 @@ from typing import override
 
 from direction import Direction
 from generator import MazeGenerator
+from generator.maze_generator import apply_42_on_spanning_tree
 from vector2 import Vector2
 
 
@@ -21,6 +22,7 @@ class MazeGeneratorOriginShift(MazeGenerator):
         for y in range(self._size.y):
             nodes[y][-1] = Direction.SOUTH
 
+        apply_42_on_spanning_tree(self._grid.get_size_vector(), nodes)
         nodes[-1][-1] = None
 
         iterations = self._size.x * self._size.y * iteration_scale
@@ -36,8 +38,8 @@ class MazeGeneratorOriginShift(MazeGenerator):
             # go to a random valid direction
             while True:
                 direction = Direction.random(self._random)
-                dest = origin + direction.as_vector()
-                if Vector2.zero() <= dest < self._size:
+                n = self._grid.neighbor(origin, direction.as_vector())
+                if n != None and not n.is_solid():
                     break
 
         self._nodes_to_grid(nodes)
