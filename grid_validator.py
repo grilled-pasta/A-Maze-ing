@@ -37,32 +37,25 @@ class GridValidator:
             if cell.is_solid():
                 visited.add(pos)
 
-        # crawl all position with dfs
+        # crawl all reachable position with dfs
         def visit(pos: Vector2) -> None:
             visited.add(pos)
-            for next_pos in GridValidator.__reacheable_neighbors(grid, pos):
+            cell = grid.get_cell(pos)
+            for dir, has_wall in cell.directions():
+                if has_wall:
+                    continue
+                next_pos = pos + dir.value
                 if next_pos not in visited:
-                    visited.add(pos)
                     visit(next_pos)
 
-        # find first non celled
+        # visit first non-solid cell
         for pos, cell in grid:
             if not cell.is_solid():
                 visit(pos)
                 break
 
-        # check that everything was visited
         if len(visited) != grid.get_width() * grid.get_height():
             raise ValidationException("not fully connected")
-
-    @staticmethod
-    def __reacheable_neighbors(grid: Grid, pos: Vector2) -> list[Vector2]:
-        out = list[Vector2]()
-        for dir in Direction:
-            n = grid.get_neighbor(pos, dir)
-            if n != None and not n.is_solid():
-                out.append(pos + dir.value)
-        return out
 
     @staticmethod
     def external_borders(grid: Grid) -> None:

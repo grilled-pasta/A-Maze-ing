@@ -18,8 +18,7 @@ class TestValidator(unittest.TestCase):
         GridValidator.external_borders(grid)
 
     def test_validator_invalid_borders(self) -> None:
-        grid = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
-        grid.get_cell(Vector2(1, 0)).set_wall(Direction.NORTH, False)
+        grid = Grid.from_pixels_file("tests/maps/invalid_borders.txt")
         self.assertRaises(
             ValidationException, GridValidator.external_borders, grid
         )
@@ -33,6 +32,16 @@ class TestValidator(unittest.TestCase):
 
         grid.get_cell(Vector2(0, 0)).set_wall(Direction.EAST, False)
         self.assertRaises(ValidationException, GridValidator.coherency, grid)
+
+    def test_validator_valid_connectivity(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/squigly.txt")
+        GridValidator.full_connectivity(grid)
+
+    def test_validator_invalid_connectivity(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/invalid_connectivity.txt")
+        self.assertRaises(
+            ValidationException, GridValidator.full_connectivity, grid
+        )
 
     def test_validator_detects_open_areas0(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
