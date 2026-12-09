@@ -9,6 +9,10 @@ from vector2 import Vector2
 
 
 class TestValidator(unittest.TestCase):
+    def test_validator_valid_all(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/squigly.txt")
+        GridValidator.all(grid, True)
+
     def test_validator_valid_borders(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
         GridValidator.external_borders(grid)
@@ -19,6 +23,16 @@ class TestValidator(unittest.TestCase):
         self.assertRaises(
             ValidationException, GridValidator.external_borders, grid
         )
+
+    def test_validator_valid_coherency(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/squigly.txt")
+        GridValidator.coherency(grid)
+
+    def test_validator_invalid_coherency(self) -> None:
+        grid = Grid.from_pixels_file("tests/maps/squigly.txt")
+
+        grid.get_cell(Vector2(0, 0)).set_wall(Direction.EAST, False)
+        self.assertRaises(ValidationException, GridValidator.coherency, grid)
 
     def test_validator_detects_open_areas0(self) -> None:
         grid = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
