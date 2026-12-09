@@ -4,8 +4,8 @@ from direction import Direction
 
 
 class Cell:
-    """Represent a single cell with 4 possible wall directions.
-    When all 4 walls are true, this cell is considered a 42 letter"""
+    """Represents a single cell with 4 possible wall directions and a solid
+    flag. Check solidity (aka 42 letter) by is_solid."""
 
     def __init__(
         self,
