@@ -4,24 +4,37 @@ from config import Config
 from direction import Direction
 from grid import Grid
 from maze import Maze
-from validator import MazeValidator, ValidationException
+from validator import GridValidator, ValidationException
 from vector2 import Vector2
 
 
 class TestValidator(unittest.TestCase):
+    # def test_invalid_entry_exit(self) -> None:
+    #     cases = [
+    #         {
+    #             "name": "same",
+    #             "entry": Vector2(0, 0),
+    #             "exit": Vector2(0, 0),
+    #             "size": Vector2(4, 4),
+    #         }
+    #     ]
+    #     m = Maze()
+    #     for c in cases:
+    #         with self.subTest(c.name):
+    #             pass
+
     def test_validator_detects_open_areas0(self) -> None:
-        maze = Maze.from_pixels_file("tests/maps/3x3_area_0.txt")
-        self.assertRaises(ValidationException, MazeValidator.open_areas, maze)
+        maze = Grid.from_pixels_file("tests/maps/3x3_area_0.txt")
+        self.assertRaises(ValidationException, GridValidator.open_areas, maze)
 
     def test_validator_detects_open_areas1(self) -> None:
-        maze = Maze.from_pixels_file("tests/maps/3x3_area_1.txt")
-        self.assertRaises(ValidationException, MazeValidator.open_areas, maze)
+        maze = Grid.from_pixels_file("tests/maps/3x3_area_1.txt")
+        self.assertRaises(ValidationException, GridValidator.open_areas, maze)
 
     def test_validator_detects_no_open_areas(self) -> None:
-        maze = Maze.from_pixels_file("tests/maps/squigly.txt")
-        MazeValidator.open_areas(maze)
+        maze = Grid.from_pixels_file("tests/maps/squigly.txt")
+        GridValidator.open_areas(maze)
 
-    pass
     # def test_validator_external_borders_error(self) -> None:
     #     grid = MazeGeneratorBordered().generate_grid(
     #         Config(

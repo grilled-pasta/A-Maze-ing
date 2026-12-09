@@ -6,7 +6,7 @@ from generator import (
     MazeGeneratorOriginShift,
 )
 from maze import Maze
-from validator import MazeValidator
+from validator import GridValidator
 from vector2 import Vector2
 
 
@@ -32,15 +32,14 @@ def fuzz_many(
     exit: Vector2,
     count: int,
 ) -> None:
-    validator = MazeValidator()
+    validator = GridValidator()
     seed = 0
     for seed in range(count):
         for cls in clss:
             generator = cls(size, entry, exit, seed)
             grid = generator.generate()
-            maze = Maze(grid, entry, exit)
             try:
-                validator.all(maze, True)
+                validator.all(grid, True)
                 print(f"Validation passed: {cls.__name__}, seed = {seed}")
             except Exception as e:
                 print(
@@ -48,7 +47,7 @@ def fuzz_many(
                     f"seed = {seed}, error = {e}"
                 )
             finally:
-                print(maze)
+                print(grid)
 
 
 def main() -> None:
