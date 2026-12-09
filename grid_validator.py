@@ -17,7 +17,6 @@ class GridValidator:
         GridValidator.coherency(grid)
         GridValidator.connectivity(grid)
         GridValidator.open_areas(grid)
-        GridValidator.visible_42(grid)
         if perfect:
             GridValidator.perfect_one_path(grid)
         else:
@@ -107,14 +106,6 @@ class GridValidator:
                 found_walls += n.has_wall(dir.rotate(-1))
             if found_walls == 0:
                 raise ValidationException(f"Not a 3x3: center {pos}")
-
-    @staticmethod
-    def visible_42(grid: Grid) -> None:
-        """The grid must contain a visible “42” drawn by several fully closed
-        cells. This only applies when the size is sufficient"""
-        # TODO
-        # must declare the minimum size
-        pass
 
     @staticmethod
     def perfect_one_path(grid: Grid) -> None:
