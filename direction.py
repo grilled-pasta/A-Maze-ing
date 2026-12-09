@@ -1,8 +1,6 @@
 from enum import Enum
 from random import Random
 
-from vector2 import Vector2
-
 
 class Direction(Enum):
     NORTH = 1
@@ -57,4 +55,10 @@ class Direction(Enum):
         return self.name.lower()
 
     def __repr__(self) -> str:
+
         return str(self)
+
+
+# This is here to avoid cyclical depenedencies
+# Do not move :)
+from vector2 import Vector2

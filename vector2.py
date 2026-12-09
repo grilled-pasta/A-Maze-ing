@@ -1,6 +1,3 @@
-from typing import override
-
-
 class Vector2:
     """Vector that represents positions or directions on the grid.
     x value grows left to right.
@@ -12,7 +9,7 @@ class Vector2:
         self.y = y
 
     @classmethod
-    def zero(cls) -> "Vector2":
+    def zero(cls) -> Vector2:
         return cls(0, 0)
 
     @classmethod
@@ -22,36 +19,49 @@ class Vector2:
     def copy(self) -> Vector2:
         return Vector2(self.x, self.y)
 
-    @override
     def __str__(self) -> str:
         return f"Vector2(x={self.x}, y={self.y})"
 
-    @override
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Vector2):
             return NotImplemented
         return self.x == other.x and self.y == other.y
 
-    def __lt__(self, other: "Vector2") -> bool:
+    def __lt__(self, other: Vector2) -> bool:
         return self.x < other.x and self.y < other.y
 
-    def __le__(self, other: "Vector2") -> bool:
+    def __le__(self, other: Vector2) -> bool:
         return self.x <= other.x and self.y <= other.y
 
-    def __gt__(self, other: "Vector2") -> bool:
+    def __gt__(self, other: Vector2) -> bool:
         return self.x > other.x and self.y > other.y
 
-    def __ge__(self, other: "Vector2") -> bool:
+    def __ge__(self, other: Vector2) -> bool:
         return self.x >= other.x and self.y >= other.y
 
-    def __add__(self, other: "Vector2") -> "Vector2":
-        return Vector2(self.x + other.x, self.y + other.y)
+    def __add__(self, other: Vector2 | Direction) -> Vector2:
+        if type(other) is Vector2:
+            return Vector2(self.x + other.x, self.y + other.y)
+        if type(other) is Direction:
+            other = other.as_vector()
+            return Vector2(self.x + other.x, self.y + other.y)
+        return NotImplemented
 
-    def __sub__(self, other: "Vector2") -> "Vector2":
-        return Vector2(self.x - other.x, self.y - other.y)
+    def __sub__(self, other: Vector2 | Direction) -> Vector2:
+        if type(other) is Vector2:
+            return Vector2(self.x - other.x, self.y - other.y)
+        if type(other) is Direction:
+            other = other.as_vector()
+            return Vector2(self.x - other.x, self.y - other.y)
+        return NotImplemented
 
-    def __neg__(self) -> "Vector2":
+    def __neg__(self) -> Vector2:
         return Vector2(-self.x, -self.y)
 
     def __hash__(self) -> int:
         return hash((self.x, self.y))
+
+
+# This is here to avoid cyclical depenedencies
+# Do not move :)
+from direction import Direction
