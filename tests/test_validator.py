@@ -4,7 +4,7 @@ from config import Config
 from direction import Direction
 from grid import Grid
 from maze import Maze
-from validator import GridValidator, ValidationException
+from grid_validator import GridValidator, ValidationException
 from vector2 import Vector2
 
 

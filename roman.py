@@ -6,7 +6,7 @@ from generator import (
     MazeGeneratorOriginShift,
 )
 from maze import Maze
-from validator import GridValidator
+from grid_validator import GridValidator
 from vector2 import Vector2
 
 
