@@ -9,9 +9,17 @@ from vector2 import Vector2
 
 
 class TestValidator(unittest.TestCase):
-    def test_validator_open_areas(self) -> None:
-        maze = Maze.from_pixels_file("tests/maps/3x3_area.txt")
+    def test_validator_detects_open_areas0(self) -> None:
+        maze = Maze.from_pixels_file("tests/maps/3x3_area_0.txt")
         self.assertRaises(ValidationException, MazeValidator.open_areas, maze)
+
+    def test_validator_detects_open_areas1(self) -> None:
+        maze = Maze.from_pixels_file("tests/maps/3x3_area_1.txt")
+        self.assertRaises(ValidationException, MazeValidator.open_areas, maze)
+
+    def test_validator_detects_no_open_areas(self) -> None:
+        maze = Maze.from_pixels_file("tests/maps/squigly.txt")
+        MazeValidator.open_areas(maze)
 
     pass
     # def test_validator_external_borders_error(self) -> None:

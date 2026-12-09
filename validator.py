@@ -118,16 +118,17 @@ class MazeValidator:
         """The maze can't have large open areas. 2x3 or 3x2 is fine, but never
         3x3"""
         for pos, cell in maze.grid:
+            found_walls = 0
             for dir, has_wall in cell.directions():
                 # any wall at the center is not 3x3
                 if has_wall:
+                    found_walls += 1
                     break
                 n = maze.grid.get_neighbor_must(pos, dir)
-                # any neighbor walls make it not 3x3
-                if n.has_direction(dir.rotate(1)) or n.has_direction(
-                    dir.rotate(-1)
-                ):
-                    break
+                # no neighbor adjacent walls make it 3x3
+                found_walls += n.has_direction(dir.rotate(1))
+                found_walls += n.has_direction(dir.rotate(-1))
+            if found_walls == 0:
                 raise ValidationException(f"Not a 3x3: center {pos}")
 
     @staticmethod
